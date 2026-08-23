@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav.Docs" xml:space="preserve">
+    <value>Docs</value>
+  </data>
+  <data name="Nav.Packages" xml:space="preserve">
+    <value>Packages</value>
+  </data>
+  <data name="Nav.Samples" xml:space="preserve">
+    <value>Samples</value>
+  </data>
+  <data name="Nav.GettingStarted" xml:space="preserve">
+    <value>Getting started</value>
+  </data>
+  <data name="Nav.GitHub" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="Nav.Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Nav.SkipToContent" xml:space="preserve">
+    <value>Skip to content</value>
+  </data>
+  <data name="Home.Eyebrow" xml:space="preserve">
+    <value>Open-source spatial framework for .NET</value>
+  </data>
+  <data name="Home.Title" xml:space="preserve">
+    <value>Maps, geometry and earth measurement — in C#.</value>
+  </data>
+  <data name="Home.Lead" xml:space="preserve">
+    <value>Maptor is a set of .NET libraries for spatial data: an OGC geometry model with analysis algorithms, readers and writers for the common GIS formats, coordinate reference systems, database adapters, and a WPF map control with layers, symbology and tile basemaps.</value>
+  </data>
+  <data name="Home.CtaStart" xml:space="preserve">
+    <value>Get started</value>
+  </data>
+  <data name="Home.CtaGitHub" xml:space="preserve">
+    <value>View on GitHub</value>
+  </data>
+  <data name="Home.InstallTitle" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="Home.InstallHint" xml:space="preserve">
+    <value>Core spatial engine. Other packages follow the same IRI.Maptor.* naming.</value>
+  </data>
+  <data name="Home.PillarsTitle" xml:space="preserve">
+    <value>What is inside</value>
+  </data>
+  <data name="Home.Pillar1.Title" xml:space="preserve">
+    <value>Geometry and algorithms</value>
+  </data>
+  <data name="Home.Pillar1.Text" xml:space="preserve">
+    <value>OGC geometries, Delaunay and Voronoi, convex hull, simplification, KdTree and RTree indexes, graph algorithms, spatial machine learning.</value>
+  </data>
+  <data name="Home.Pillar2.Title" xml:space="preserve">
+    <value>Data I/O</value>
+  </data>
+  <data name="Home.Pillar2.Text" xml:space="preserve">
+    <value>Shapefile, GeoJSON, TopoJSON, KML, GPX, WKT/WKB, DXF, SVG, PDF export, GeoParquet, PMTiles, MBTiles, GeoPackage, and OGC services (WMS, WFS, GML, SLD).</value>
+  </data>
+  <data name="Home.Pillar3.Title" xml:space="preserve">
+    <value>Databases</value>
+  </data>
+  <data name="Home.Pillar3.Text" xml:space="preserve">
+    <value>SQL Server Spatial, PostgreSQL/PostGIS, SQLite, Esri Personal Geodatabase, EF Core spatial mapping.</value>
+  </data>
+  <data name="Home.Pillar4.Title" xml:space="preserve">
+    <value>WPF map control</value>
+  </data>
+  <data name="Home.Pillar4.Text" xml:space="preserve">
+    <value>An interactive MapViewer with layers, symbology, tile basemaps, markers, drawing and measuring tools, and a localization system covering 15 cultures with right-to-left support.</value>
+  </data>
+  <data name="Home.TiersTitle" xml:space="preserve">
+    <value>Three tiers</value>
+  </data>
+  <data name="Home.TiersLead" xml:space="preserve">
+    <value>Dependencies flow downward: the WPF tier uses the infrastructure tier, which uses the UI-free core.</value>
+  </data>
+  <data name="Home.Tier.Core" xml:space="preserve">
+    <value>Core libraries (netstandard2.1, UI-free): primitives, spatial engine and format I/O, reference systems, Shapefile, OGC, graphs, ML, PDF, security, persistence abstractions.</value>
+  </data>
+  <data name="Home.Tier.Infrastructure" xml:space="preserve">
+    <value>Infrastructure and persistence adapters (net8.0): SQL Server, PostGIS, SQLite, EF Core, Personal GDB, web APIs, GDI+ raster.</value>
+  </data>
+  <data name="Home.Tier.Presentation" xml:space="preserve">
+    <value>UI and presentation (net8.0-windows): the WPF MapViewer, MVVM infrastructure, layers and symbology, tile services, localization.</value>
+  </data>
+  <data name="Home.SamplesTitle" xml:space="preserve">
+    <value>Learn by example</value>
+  </data>
+  <data name="Home.SamplesLead" xml:space="preserve">
+    <value>Every sample is one folder with its code, a README and a screenshot — from a 40-line map application to a gallery of WPF controls.</value>
+  </data>
+  <data name="Home.SamplesCta" xml:space="preserve">
+    <value>Browse the samples</value>
+  </data>
+  <data name="Packages.Title" xml:space="preserve">
+    <value>Packages</value>
+  </data>
+  <data name="Packages.Lead" xml:space="preserve">
+    <value>Every library in the Maptor solution, grouped by tier. Pages are generated from the README of each project.</value>
+  </data>
+  <data name="Packages.Tier.Core" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="Packages.Tier.Infrastructure" xml:space="preserve">
+    <value>Infrastructure</value>
+  </data>
+  <data name="Packages.Tier.Presentation" xml:space="preserve">
+    <value>UI</value>
+  </data>
+  <data name="Packages.OnNuGet" xml:space="preserve">
+    <value>NuGet</value>
+  </data>
+  <data name="Samples.Title" xml:space="preserve">
+    <value>Samples</value>
+  </data>
+  <data name="Samples.Lead" xml:space="preserve">
+    <value>Small, self-contained programs that each show one thing. The code lives in the samples folder of the repository.</value>
+  </data>
+  <data name="Docs.Title" xml:space="preserve">
+    <value>Docs</value>
+  </data>
+  <data name="Docs.SourceLabel" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Docs.ViewOnGitHub" xml:space="preserve">
+    <value>View on GitHub</value>
+  </data>
+  <data name="Docs.InThisSection" xml:space="preserve">
+    <value>In this section</value>
+  </data>
+  <data name="Docs.FallbackNotice" xml:space="preserve">
+    <value>This page has not been translated yet; the English version is shown.</value>
+  </data>
+  <data name="Docs.NuGetPackage" xml:space="preserve">
+    <value>NuGet package</value>
+  </data>
+  <data name="NotFound.Title" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="NotFound.Text" xml:space="preserve">
+    <value>The address may be wrong, or the page has moved.</value>
+  </data>
+  <data name="NotFound.Home" xml:space="preserve">
+    <value>Back to the home page</value>
+  </data>
+  <data name="Footer.Version" xml:space="preserve">
+    <value>Documentation for Maptor {0}</value>
+  </data>
+  <data name="Footer.License" xml:space="preserve">
+    <value>Released under the MIT License.</value>
+  </data>
+  <data name="Footer.Tagline" xml:space="preserve">
+    <value>An open-source spatial framework.</value>
+  </data>
+</root>

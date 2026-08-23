@@ -1,0 +1,15 @@
+<footer class="site-footer">
+    <div class="container site-footer__inner">
+        <div>
+            <strong>Maptor</strong> — @T["Footer.Tagline"]
+            <div class="muted">@T["Footer.License"]</div>
+        </div>
+        <div class="muted mono">
+            @string.Format(T["Footer.Version"], Version.Label)
+            @if (!string.IsNullOrEmpty(Version.Commit))
+            {
+                <text> · </text><a href="@($"{SiteOptions.GitHubUrl}/commit/{Version.Commit}")" rel="noopener">@Version.Commit[..Math.Min(7, Version.Commit.Length)]</a>
+            }
+        </div>
+    </div>
+</footer>

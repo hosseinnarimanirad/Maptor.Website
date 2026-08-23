@@ -1,0 +1,64 @@
+@page "/{Culture}/docs/{*Slug}"
+@inject IHttpContextAccessor Http
+
+<CultureCookie />
+@{
+    var doc = Content.Get(Culture, "docs/" + Slug);
+    var children = doc is null ? [] : Content.Children(doc.Slug[5..]).ToList();   // index slugs omit "docs/"
+}
+
+@if (doc is null)
+{
+    if (Http.HttpContext is { Response.HasStarted: false } ctx) { ctx.Response.StatusCode = 404; }
+    <SeoHead Title="@T["NotFound.Title"]" />
+    <div class="container"><h1>@T["NotFound.Title"]</h1><p>@T["NotFound.Text"]</p></div>
+    return;
+}
+
+<SeoHead Title="@doc.Title" Description="@doc.Description" />
+
+<div class="container docs">
+    <aside class="docs__aside">
+        <div class="docs__meta">
+            @if (!string.IsNullOrEmpty(doc.NuGetId))
+            {
+                <div class="meta-row">
+                    <span class="meta-label">@T["Docs.NuGetPackage"]</span>
+                    <a class="mono" href="https://www.nuget.org/packages/@doc.NuGetId/" rel="noopener">@doc.NuGetId</a>
+                </div>
+            }
+            @if (!string.IsNullOrEmpty(doc.SourcePath))
+            {
+                <div class="meta-row">
+                    <span class="meta-label">@T["Docs.SourceLabel"]</span>
+                    <a href="@($"{SiteOptions.GitHubUrl}/tree/master/{doc.SourcePath}")" rel="noopener">@T["Docs.ViewOnGitHub"]</a>
+                </div>
+            }
+        </div>
+        @if (children.Count > 0)
+        {
+            <nav class="docs__children" aria-label="@T["Docs.InThisSection"]">
+                <h2>@T["Docs.InThisSection"]</h2>
+                <ul>
+                    @foreach (var c in children)
+                    {
+                        <li><a href="/@Culture/docs/@c.Slug">@c.Title</a></li>
+                    }
+                </ul>
+            </nav>
+        }
+    </aside>
+
+    <article class="docs__body">
+        @if (doc.IsFallback)
+        {
+            <p class="notice">@T["Docs.FallbackNotice"]</p>
+        }
+        <MarkdownView Html="@doc.Html" Dir="@(doc.IsFallback ? "ltr" : null)" Lang="@(doc.IsFallback ? SiteOptions.DefaultCulture : null)" />
+    </article>
+</div>
+
+@code {
+    [Parameter] public string Culture { get; set; } = "en";
+    [Parameter] public string? Slug { get; set; }
+}

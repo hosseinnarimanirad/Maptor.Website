@@ -1,0 +1,10 @@
+@* Renders HTML produced by ContentService (server-side Markdig). Content is ours, not user input. *@
+<div class="markdown" dir="@Dir" lang="@Lang">@((MarkupString)Html)</div>
+
+@code {
+    [Parameter, EditorRequired] public string Html { get; set; } = string.Empty;
+
+    /// <summary>Set when the content is an English fallback inside a right-to-left page.</summary>
+    [Parameter] public string? Dir { get; set; }
+    [Parameter] public string? Lang { get; set; }
+}

@@ -1,0 +1,21 @@
+namespace IRI.Maptor.Website.Services;
+
+public sealed class SiteOptions
+{
+    public string Name { get; set; } = "Maptor";
+    public string GitHubUrl { get; set; } = "https://github.com/hosseinnarimanirad/Maptor";
+    public string NuGetSearchUrl { get; set; } = "https://www.nuget.org/packages?q=IRI.Maptor";
+    public string DefaultCulture { get; set; } = "en";
+    /// <summary>Bound from configuration; left empty here because the binder appends to defaults instead of replacing them.</summary>
+    public string[] Cultures { get; set; } = [];
+
+    public void Normalise()
+    {
+        Cultures = Cultures.Select(c => c.ToLowerInvariant()).Distinct().ToArray();
+        if (Cultures.Length == 0) Cultures = [DefaultCulture];
+        DefaultCulture = DefaultCulture.ToLowerInvariant();
+    }
+
+    public bool IsSupported(string? culture) =>
+        culture is not null && Cultures.Contains(culture, StringComparer.OrdinalIgnoreCase);
+}

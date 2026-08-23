@@ -1,0 +1,12 @@
+<HeadContent>
+    <title>@(string.IsNullOrEmpty(Title) ? "Maptor" : $"{Title} · Maptor")</title>
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <meta name="description" content="@Description" />
+    }
+</HeadContent>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Description { get; set; }
+}

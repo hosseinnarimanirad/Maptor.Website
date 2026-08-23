@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav.Docs" xml:space="preserve">
+    <value>مستندات</value>
+  </data>
+  <data name="Nav.Packages" xml:space="preserve">
+    <value>بسته‌ها</value>
+  </data>
+  <data name="Nav.Samples" xml:space="preserve">
+    <value>نمونه‌ها</value>
+  </data>
+  <data name="Nav.GettingStarted" xml:space="preserve">
+    <value>شروع کار</value>
+  </data>
+  <data name="Nav.GitHub" xml:space="preserve">
+    <value>گیت‌هاب</value>
+  </data>
+  <data name="Nav.Language" xml:space="preserve">
+    <value>زبان</value>
+  </data>
+  <data name="Nav.SkipToContent" xml:space="preserve">
+    <value>رفتن به محتوا</value>
+  </data>
+  <data name="Home.Eyebrow" xml:space="preserve">
+    <value>چارچوب مکانی متن‌باز برای دات‌نت</value>
+  </data>
+  <data name="Home.Title" xml:space="preserve">
+    <value>نقشه، هندسه و اندازه‌گیری زمین — در سی‌شارپ.</value>
+  </data>
+  <data name="Home.Lead" xml:space="preserve">
+    <value>مپتور مجموعه‌ای از کتابخانه‌های دات‌نت برای داده‌های مکانی است: مدل هندسی OGC همراه با الگوریتم‌های تحلیلی، خواندن و نوشتن قالب‌های رایج GIS، سیستم‌های مرجع مختصات، اتصال به پایگاه‌های داده، و یک کنترل نقشهٔ WPF با لایه‌ها، نمادگذاری و نقشه‌های پایهٔ کاشی‌ای.</value>
+  </data>
+  <data name="Home.CtaStart" xml:space="preserve">
+    <value>شروع کنید</value>
+  </data>
+  <data name="Home.CtaGitHub" xml:space="preserve">
+    <value>مشاهده در گیت‌هاب</value>
+  </data>
+  <data name="Home.InstallTitle" xml:space="preserve">
+    <value>نصب</value>
+  </data>
+  <data name="Home.InstallHint" xml:space="preserve">
+    <value>هستهٔ مکانی. سایر بسته‌ها با همان نام‌گذاری IRI.Maptor.* ارائه می‌شوند.</value>
+  </data>
+  <data name="Home.PillarsTitle" xml:space="preserve">
+    <value>چه چیزی داخل آن است</value>
+  </data>
+  <data name="Home.Pillar1.Title" xml:space="preserve">
+    <value>هندسه و الگوریتم‌ها</value>
+  </data>
+  <data name="Home.Pillar1.Text" xml:space="preserve">
+    <value>هندسه‌های OGC، دلونی و ورونوی، پوستهٔ محدب، ساده‌سازی، شاخص‌های KdTree و RTree، الگوریتم‌های گراف، یادگیری ماشین مکانی.</value>
+  </data>
+  <data name="Home.Pillar2.Title" xml:space="preserve">
+    <value>ورودی و خروجی داده</value>
+  </data>
+  <data name="Home.Pillar2.Text" xml:space="preserve">
+    <value>Shapefile، GeoJSON، TopoJSON، KML، GPX، WKT/WKB، DXF، SVG، خروجی PDF، GeoParquet، PMTiles، MBTiles، GeoPackage و سرویس‌های OGC (WMS، WFS، GML، SLD).</value>
+  </data>
+  <data name="Home.Pillar3.Title" xml:space="preserve">
+    <value>پایگاه‌های داده</value>
+  </data>
+  <data name="Home.Pillar3.Text" xml:space="preserve">
+    <value>SQL Server Spatial، PostgreSQL/PostGIS، SQLite، ژئودیتابیس شخصی Esri، نگاشت مکانی EF Core.</value>
+  </data>
+  <data name="Home.Pillar4.Title" xml:space="preserve">
+    <value>کنترل نقشهٔ WPF</value>
+  </data>
+  <data name="Home.Pillar4.Text" xml:space="preserve">
+    <value>یک MapViewer تعاملی با لایه‌ها، نمادگذاری، نقشه‌های پایهٔ کاشی‌ای، نشانگرها، ابزارهای ترسیم و اندازه‌گیری، و سامانهٔ بومی‌سازی برای ۱۵ زبان با پشتیبانی راست‌به‌چپ.</value>
+  </data>
+  <data name="Home.TiersTitle" xml:space="preserve">
+    <value>سه لایه</value>
+  </data>
+  <data name="Home.TiersLead" xml:space="preserve">
+    <value>وابستگی‌ها رو به پایین‌اند: لایهٔ WPF از لایهٔ زیرساخت استفاده می‌کند و آن هم از هستهٔ مستقل از رابط کاربری.</value>
+  </data>
+  <data name="Home.Tier.Core" xml:space="preserve">
+    <value>کتابخانه‌های هسته (netstandard2.1، بدون رابط کاربری): انواع پایه، موتور مکانی و قالب‌ها، سیستم‌های مرجع، Shapefile، OGC، گراف، یادگیری ماشین، PDF، امنیت، انتزاع‌های ذخیره‌سازی.</value>
+  </data>
+  <data name="Home.Tier.Infrastructure" xml:space="preserve">
+    <value>آداپتورهای زیرساخت و ذخیره‌سازی (net8.0): SQL Server، PostGIS، SQLite، EF Core، ژئودیتابیس شخصی، وب‌سرویس‌ها، رستر GDI+.</value>
+  </data>
+  <data name="Home.Tier.Presentation" xml:space="preserve">
+    <value>رابط کاربری و نمایش (net8.0-windows): MapViewer برای WPF، زیرساخت MVVM، لایه‌ها و نمادگذاری، سرویس‌های کاشی، بومی‌سازی.</value>
+  </data>
+  <data name="Home.SamplesTitle" xml:space="preserve">
+    <value>با مثال یاد بگیرید</value>
+  </data>
+  <data name="Home.SamplesLead" xml:space="preserve">
+    <value>هر نمونه یک پوشه است با کد، یک README و یک تصویر — از یک برنامهٔ نقشهٔ ۴۰ خطی تا گالری کنترل‌های WPF.</value>
+  </data>
+  <data name="Home.SamplesCta" xml:space="preserve">
+    <value>مرور نمونه‌ها</value>
+  </data>
+  <data name="Packages.Title" xml:space="preserve">
+    <value>بسته‌ها</value>
+  </data>
+  <data name="Packages.Lead" xml:space="preserve">
+    <value>همهٔ کتابخانه‌های راهکار مپتور، دسته‌بندی‌شده بر اساس لایه. صفحه‌ها از README هر پروژه تولید می‌شوند.</value>
+  </data>
+  <data name="Packages.Tier.Core" xml:space="preserve">
+    <value>هسته</value>
+  </data>
+  <data name="Packages.Tier.Infrastructure" xml:space="preserve">
+    <value>زیرساخت</value>
+  </data>
+  <data name="Packages.Tier.Presentation" xml:space="preserve">
+    <value>رابط کاربری</value>
+  </data>
+  <data name="Packages.OnNuGet" xml:space="preserve">
+    <value>نوگت</value>
+  </data>
+  <data name="Samples.Title" xml:space="preserve">
+    <value>نمونه‌ها</value>
+  </data>
+  <data name="Samples.Lead" xml:space="preserve">
+    <value>برنامه‌های کوچک و مستقل که هر کدام یک چیز را نشان می‌دهند. کد آن‌ها در پوشهٔ samples مخزن قرار دارد.</value>
+  </data>
+  <data name="Docs.Title" xml:space="preserve">
+    <value>مستندات</value>
+  </data>
+  <data name="Docs.SourceLabel" xml:space="preserve">
+    <value>منبع</value>
+  </data>
+  <data name="Docs.ViewOnGitHub" xml:space="preserve">
+    <value>مشاهده در گیت‌هاب</value>
+  </data>
+  <data name="Docs.InThisSection" xml:space="preserve">
+    <value>در این بخش</value>
+  </data>
+  <data name="Docs.FallbackNotice" xml:space="preserve">
+    <value>این صفحه هنوز ترجمه نشده است؛ نسخهٔ انگلیسی نمایش داده می‌شود.</value>
+  </data>
+  <data name="Docs.NuGetPackage" xml:space="preserve">
+    <value>بستهٔ نوگت</value>
+  </data>
+  <data name="NotFound.Title" xml:space="preserve">
+    <value>صفحه پیدا نشد</value>
+  </data>
+  <data name="NotFound.Text" xml:space="preserve">
+    <value>ممکن است نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد.</value>
+  </data>
+  <data name="NotFound.Home" xml:space="preserve">
+    <value>بازگشت به صفحهٔ اصلی</value>
+  </data>
+  <data name="Footer.Version" xml:space="preserve">
+    <value>مستندات مپتور {0}</value>
+  </data>
+  <data name="Footer.License" xml:space="preserve">
+    <value>منتشرشده تحت مجوز MIT.</value>
+  </data>
+  <data name="Footer.Tagline" xml:space="preserve">
+    <value>یک چارچوب مکانی متن‌باز.</value>
+  </data>
+</root>

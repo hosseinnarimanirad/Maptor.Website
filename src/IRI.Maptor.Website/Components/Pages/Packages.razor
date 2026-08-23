@@ -1,0 +1,43 @@
+@page "/{Culture}/packages"
+
+<CultureCookie />
+<SeoHead Title="@T["Packages.Title"]" Description="@T["Packages.Lead"]" />
+
+<div class="container">
+    <h1>@T["Packages.Title"]</h1>
+    <p class="lead-sm">@T["Packages.Lead"]</p>
+
+    @foreach (var tier in new[] { ("core", "Packages.Tier.Core"), ("infrastructure", "Packages.Tier.Infrastructure"), ("presentation", "Packages.Tier.Presentation") })
+    {
+        var packages = Content.ByKind("package").Where(p => p.Tier == tier.Item1).OrderBy(p => p.Title, StringComparer.OrdinalIgnoreCase).ToList();
+        if (packages.Count == 0) { continue; }
+
+        <section id="@tier.Item1" class="section section--tight">
+            <h2><span class="mono">IRI.Maptor.@(char.ToUpper(tier.Item1[0]) + tier.Item1[1..])</span> <span class="muted">— @T[tier.Item2]</span></h2>
+            <div class="table-wrap">
+                <table class="packages">
+                    <thead><tr><th>Package</th><th></th><th>@T["Packages.OnNuGet"]</th></tr></thead>
+                    <tbody>
+                    @foreach (var p in packages)
+                    {
+                        <tr>
+                            <td><a class="mono" href="/@Culture/docs/@p.Slug">@p.Title</a></td>
+                            <td class="muted">@p.Summary</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(p.NuGetId))
+                                {
+                                    <a href="https://www.nuget.org/packages/@p.NuGetId/" rel="noopener"><img src="https://img.shields.io/nuget/v/@(p.NuGetId)?style=flat-square&logo=nuget&label=" alt="NuGet" /></a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+</div>
+
+@code {
+    [Parameter] public string Culture { get; set; } = "en";
+}

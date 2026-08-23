@@ -1,0 +1,40 @@
+@inject NavigationManager Nav
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="brand" href="/@Culture/">
+            <img src="/img/maptor-mark.svg" alt="" width="28" height="28" />
+            <span class="brand__name">Maptor</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/@Culture/getting-started">@T["Nav.GettingStarted"]</a>
+            <a href="/@Culture/packages">@T["Nav.Packages"]</a>
+            <a href="/@Culture/samples">@T["Nav.Samples"]</a>
+            <a href="@SiteOptions.GitHubUrl" rel="noopener">@T["Nav.GitHub"]</a>
+        </nav>
+
+        <nav class="lang-switch" aria-label="@T["Nav.Language"]">
+            @foreach (var c in SiteOptions.Cultures)
+            {
+                var info = CultureInfo.GetCultureInfo(c);
+                <a href="@SwitchUrl(c)" lang="@c" dir="@(info.TextInfo.IsRightToLeft ? "rtl" : "ltr")"
+                   class="@(c == Culture ? "is-active" : null)" aria-current="@(c == Culture ? "true" : null)">
+                    @info.NativeName
+                </a>
+            }
+        </nav>
+    </div>
+</header>
+
+@code {
+    private string Culture => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
+    /// <summary>Same page in another culture: swap the first path segment; the page sets the cookie.</summary>
+    private string SwitchUrl(string culture)
+    {
+        var path = "/" + Nav.ToBaseRelativePath(Nav.Uri);
+        var rest = path.Length > Culture.Length + 1 ? path[(Culture.Length + 1)..] : "/";
+        return $"/{culture}{rest}?setlang=1";
+    }
+}

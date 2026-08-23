@@ -1,0 +1,39 @@
+@page "/{Culture}/samples"
+
+<CultureCookie />
+<SeoHead Title="@T["Samples.Title"]" Description="@T["Samples.Lead"]" />
+
+<div class="container">
+    <h1>@T["Samples.Title"]</h1>
+    <p class="lead-sm">@T["Samples.Lead"]</p>
+
+    @{
+        var all = Content.ByKind("sample").Where(s => s.Slug != "samples").ToList();
+        var groups = all.GroupBy(s => s.Slug.Split('/').ElementAtOrDefault(1) ?? "").OrderBy(g => g.Key);
+    }
+    @foreach (var g in groups)
+    {
+        var index = g.FirstOrDefault(s => s.Slug.Count(c => c == '/') == 1);
+        <section class="section section--tight">
+            <h2 class="mono">@(index?.Title ?? g.Key)</h2>
+            @if (index is not null) { <p class="muted">@index.Summary <a href="/@Culture/docs/@index.Slug">→</a></p> }
+            <div class="grid grid--3">
+                @foreach (var s in g.Where(s => s != index).OrderBy(s => s.Title))
+                {
+                    <a class="card card--link" href="/@Culture/docs/@s.Slug">
+                        @if (s.Slug.Contains("/samples/"))
+                        {
+                            <img class="card__img" src="/content/@s.Slug/screenshot.png" alt="" loading="lazy" />
+                        }
+                        <h3>@s.Title</h3>
+                        <p>@s.Summary</p>
+                    </a>
+                }
+            </div>
+        </section>
+    }
+</div>
+
+@code {
+    [Parameter] public string Culture { get; set; } = "en";
+}

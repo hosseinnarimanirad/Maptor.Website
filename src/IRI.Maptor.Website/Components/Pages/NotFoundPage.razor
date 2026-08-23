@@ -1,0 +1,17 @@
+@page "/{Culture}/{*Path}"
+@inject IHttpContextAccessor Http
+@{
+    var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    if (Http.HttpContext is { Response.HasStarted: false } ctx) { ctx.Response.StatusCode = 404; }
+}
+<SeoHead Title="@T["NotFound.Title"]" />
+<div class="container section">
+    <h1>@T["NotFound.Title"]</h1>
+    <p>@T["NotFound.Text"]</p>
+    <p><a class="btn" href="/@culture/">@T["NotFound.Home"]</a></p>
+</div>
+
+@code {
+    [Parameter] public string Culture { get; set; } = "en";
+    [Parameter] public string? Path { get; set; }
+}

@@ -1,0 +1,13 @@
+@inject IHttpContextAccessor Http
+@* Remembers a manual language switch (links in the header append ?setlang=1). *@
+@code {
+    protected override void OnInitialized()
+    {
+        var ctx = Http.HttpContext;
+        if (ctx is null || !ctx.Request.Query.ContainsKey("setlang") || ctx.Response.HasStarted) return;
+
+        ctx.Response.Cookies.Append(CultureRedirectMiddleware.CookieName,
+            CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax });
+    }
+}

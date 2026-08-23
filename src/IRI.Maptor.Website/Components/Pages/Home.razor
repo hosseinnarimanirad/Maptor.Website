@@ -1,0 +1,67 @@
+@page "/{Culture}"
+
+<CultureCookie />
+<SeoHead Title="@T["Home.Eyebrow"]" Description="@T["Home.Lead"]" />
+
+<section class="hero">
+    <div class="container hero__inner">
+        <p class="eyebrow">@T["Home.Eyebrow"]</p>
+        <h1 class="display">@T["Home.Title"]</h1>
+        <p class="lead">@T["Home.Lead"]</p>
+        <div class="actions">
+            <a class="btn btn--primary" href="/@Culture/getting-started">@T["Home.CtaStart"]</a>
+            <a class="btn" href="@SiteOptions.GitHubUrl" rel="noopener">@T["Home.CtaGitHub"]</a>
+        </div>
+        <div class="install" dir="ltr">
+            <span class="install__label">@T["Home.InstallTitle"]</span>
+            <code>dotnet add package IRI.Maptor.Core.Spatial</code>
+        </div>
+        <p class="muted small">@T["Home.InstallHint"]</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>@T["Home.PillarsTitle"]</h2>
+        <div class="grid grid--4">
+            <article class="card"><h3>@T["Home.Pillar1.Title"]</h3><p>@T["Home.Pillar1.Text"]</p></article>
+            <article class="card"><h3>@T["Home.Pillar2.Title"]</h3><p>@T["Home.Pillar2.Text"]</p></article>
+            <article class="card"><h3>@T["Home.Pillar3.Title"]</h3><p>@T["Home.Pillar3.Text"]</p></article>
+            <article class="card"><h3>@T["Home.Pillar4.Title"]</h3><p>@T["Home.Pillar4.Text"]</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="section section--alt">
+    <div class="container">
+        <h2>@T["Home.TiersTitle"]</h2>
+        <p class="lead-sm">@T["Home.TiersLead"]</p>
+        <div class="tiers">
+            <a class="tier tier--presentation" href="/@Culture/packages#presentation"><span class="tier__name mono">IRI.Maptor.Presentation</span><p>@T["Home.Tier.Presentation"]</p></a>
+            <a class="tier tier--infrastructure" href="/@Culture/packages#infrastructure"><span class="tier__name mono">IRI.Maptor.Infrastructure</span><p>@T["Home.Tier.Infrastructure"]</p></a>
+            <a class="tier tier--core" href="/@Culture/packages#core"><span class="tier__name mono">IRI.Maptor.Core</span><p>@T["Home.Tier.Core"]</p></a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>@T["Home.SamplesTitle"]</h2>
+        <p class="lead-sm">@T["Home.SamplesLead"]</p>
+        <div class="grid grid--3">
+            @foreach (var s in Content.ByKind("sample").Where(s => s.Slug.Contains("/samples/")).Take(3))
+            {
+                <a class="card card--link" href="/@Culture/docs/@s.Slug">
+                    <img class="card__img" src="/content/@s.Slug/screenshot.png" alt="" loading="lazy" />
+                    <h3>@s.Title</h3>
+                    <p>@s.Summary</p>
+                </a>
+            }
+        </div>
+        <p><a class="btn" href="/@Culture/samples">@T["Home.SamplesCta"]</a></p>
+    </div>
+</section>
+
+@code {
+    [Parameter] public string Culture { get; set; } = "en";
+}

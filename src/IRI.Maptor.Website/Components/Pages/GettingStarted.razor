@@ -1,0 +1,28 @@
+@page "/{Culture}/getting-started"
+
+<CultureCookie />
+@{
+    var doc = Content.Get(Culture, "pages/getting-started");
+}
+<SeoHead Title="@(doc?.Title ?? T["Nav.GettingStarted"])" Description="@doc?.Description" />
+
+<div class="container docs">
+    <article class="docs__body docs__body--wide">
+        @if (doc is null)
+        {
+            <h1>@T["Nav.GettingStarted"]</h1>
+        }
+        else
+        {
+            @if (doc.IsFallback)
+            {
+                <p class="notice">@T["Docs.FallbackNotice"]</p>
+            }
+            <MarkdownView Html="@doc.Html" Dir="@(doc.IsFallback ? "ltr" : null)" Lang="@(doc.IsFallback ? SiteOptions.DefaultCulture : null)" />
+        }
+    </article>
+</div>
+
+@code {
+    [Parameter] public string Culture { get; set; } = "en";
+}
