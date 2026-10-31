@@ -17,7 +17,7 @@ produces the folder and the `web.config`; nothing else is generated on the serve
 From the repository root, after running the ingest tool:
 
 ```powershell
-dotnet run --project tools/IRI.Maptor.Website.Ingest -- --repo ..\Maptor --label v2.12.0
+dotnet run --project tools/IRI.Maptor.Website.Ingest -- --repo ..\IRI.Japey\external\Maptor --label v2.12.0
 dotnet publish src/IRI.Maptor.Website -c Release -o publish
 ```
 

@@ -16,7 +16,7 @@
     This script never commits or pushes anything.
 
 .PARAMETER PublicRepo
-    Path to the public Maptor clone. Default: ..\Maptor relative to this repository.
+    Path to the public Maptor clone. Default: ..\IRI.Japey\external\Maptor relative to this repository.
 
 .PARAMETER Label
     Version label shown in the site footer, e.g. v2.12.0. Defaults to the tag on the public
@@ -27,11 +27,11 @@
 
 .EXAMPLE
     .\build\sync-and-publish.ps1
-    .\build\sync-and-publish.ps1 -PublicRepo ..\Maptor -Label v2.12.0
+    .\build\sync-and-publish.ps1 -PublicRepo ..\IRI.Japey\external\Maptor -Label v2.12.0
 #>
 [CmdletBinding()]
 param(
-    [string] $PublicRepo = '..\Maptor',
+    [string] $PublicRepo = '..\IRI.Japey\external\Maptor',
     [string] $Label,
     [string] $OutputPath = 'publish',
     [string] $Configuration = 'Release'

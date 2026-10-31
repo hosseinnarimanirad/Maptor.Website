@@ -25,7 +25,7 @@ Generated paths are git-ignored; the site is complete only after running the ing
 
 ```powershell
 # 1. pull docs, samples and screenshots from a Maptor clone (sibling folder by default)
-dotnet run --project tools/IRI.Maptor.Website.Ingest -- --repo ..\Maptor
+dotnet run --project tools/IRI.Maptor.Website.Ingest -- --repo ..\IRI.Japey\external\Maptor
 
 # 2. run the site
 dotnet run --project src/IRI.Maptor.Website
@@ -37,7 +37,7 @@ header switch remembers the choice in a cookie.
 ## Building a release
 
 ```powershell
-.\build\sync-and-publish.ps1 -PublicRepo ..\Maptor -Label v2.12.0
+.\build\sync-and-publish.ps1 -PublicRepo ..\IRI.Japey\external\Maptor -Label v2.12.0
 ```
 
 Ingests from the public repository, publishes, verifies the output and leaves an IIS-ready
