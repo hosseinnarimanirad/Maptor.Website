@@ -49,7 +49,7 @@
         <h2>@T["Home.SamplesTitle"]</h2>
         <p class="lead-sm">@T["Home.SamplesLead"]</p>
         <div class="grid grid--3">
-            @foreach (var s in Content.ByKind("sample").Where(s => s.Slug.Contains("/samples/")).Take(3))
+            @foreach (var s in Content.ByKind("sample").Where(s => s.Slug.Contains("/samples/") && Content.HasScreenshot(s)).Take(3))
             {
                 <a class="card card--link" href="/@Culture/docs/@s.Slug">
                     <img class="card__img" src="/content/@s.Slug/screenshot.png" alt="" loading="lazy" />

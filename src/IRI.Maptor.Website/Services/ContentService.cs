@@ -40,12 +40,14 @@ public sealed class ContentService
 {
     private readonly Dictionary<(string culture, string slug), ContentPage> _pages = new();
     private readonly SiteOptions _options;
+    private readonly string _assetsRoot;
 
     public IReadOnlyList<ContentIndexEntry> Index { get; }
 
     public ContentService(IWebHostEnvironment env, SiteOptions options, ILogger<ContentService> logger)
     {
         _options = options;
+        _assetsRoot = Path.Combine(env.WebRootPath ?? Path.Combine(env.ContentRootPath, "wwwroot"), "content");
 
         var pipeline = new MarkdownPipelineBuilder()
             .UseAdvancedExtensions()          // tables, footnotes, task lists, auto identifiers, ...
@@ -97,6 +99,13 @@ public sealed class ContentService
     }
 
     public IEnumerable<ContentIndexEntry> ByKind(string kind) => Index.Where(e => e.Kind == kind);
+
+    /// <summary>
+    /// Whether the sample has a screenshot.png among the ingested assets. A sample whose README shows no
+    /// screenshot has none, and its card is then drawn without a picture instead of with a broken one.
+    /// </summary>
+    public bool HasScreenshot(ContentIndexEntry entry)
+        => File.Exists(Path.Combine(_assetsRoot, entry.Slug.Replace('/', Path.DirectorySeparatorChar), "screenshot.png"));
 
     public IEnumerable<ContentIndexEntry> Children(string slug)
     {

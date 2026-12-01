@@ -238,7 +238,9 @@ sealed class Ingest(IngestOptions o)
 
     // ------------------------------------------------------------------ links
 
-    static readonly Regex MdLink = new(@"(!?)\[([^\]]*)\]\(([^)\s]+)(\s+""[^""]*"")?\)", RegexOptions.Compiled);
+    // the link text may hold escaped brackets, as in [\[MS-SSCLRT\]](./OfficialDoc.md): such a link used to be
+    // left as it was, a relative address that is a dead page on the site
+    static readonly Regex MdLink = new(@"(!?)\[((?:\\.|[^\]\\])*)\]\(([^)\s]+)(\s+""[^""]*"")?\)", RegexOptions.Compiled);
     static readonly Regex HtmlSrc = new(@"(<(?:img|a)\b[^>]*?\b(?:src|href)=)([""'])([^""']+)\2", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     string RewriteLinks(string text, string readmeDir, string slug)

@@ -21,7 +21,7 @@
                 @foreach (var s in g.Where(s => s != index).OrderBy(s => s.Title))
                 {
                     <a class="card card--link" href="/@Culture/docs/@s.Slug">
-                        @if (s.Slug.Contains("/samples/"))
+                        @if (s.Slug.Contains("/samples/") && Content.HasScreenshot(s))
                         {
                             <img class="card__img" src="/content/@s.Slug/screenshot.png" alt="" loading="lazy" />
                         }
