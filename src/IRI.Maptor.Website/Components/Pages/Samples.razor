@@ -17,6 +17,7 @@
         <section class="section section--tight">
             <h2 class="mono">@(index?.Title ?? g.Key)</h2>
             @if (index is not null) { <p class="muted">@index.Summary <a href="/@Culture/docs/@index.Slug">→</a></p> }
+            @if (g.Key.Contains("gallery", StringComparison.OrdinalIgnoreCase)) { <GalleryDownload /> }
             <div class="grid grid--3">
                 @foreach (var s in g.Where(s => s != index).OrderBy(s => s.Title))
                 {

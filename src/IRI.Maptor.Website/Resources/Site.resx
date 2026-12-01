@@ -169,4 +169,19 @@
   <data name="Home.VideoCta" xml:space="preserve">
     <value>Open this sample</value>
   </data>
+  <data name="Gallery.Title" xml:space="preserve">
+    <value>Run the gallery</value>
+  </data>
+  <data name="Gallery.Text" xml:space="preserve">
+    <value>Every WPF sample in one Windows app. Unzip the download and run IRI.Maptor.Samples.Wpf.Gallery.exe; no .NET install is needed.</value>
+  </data>
+  <data name="Gallery.Notes" xml:space="preserve">
+    <value>Windows 10 or 11, 64-bit, about 85 MB. The app is not code-signed, so Windows may ask before the first run: choose More info, then Run anyway.</value>
+  </data>
+  <data name="Gallery.Download" xml:space="preserve">
+    <value>Download for Windows</value>
+  </data>
+  <data name="Gallery.Releases" xml:space="preserve">
+    <value>Release notes and other versions</value>
+  </data>
 </root>

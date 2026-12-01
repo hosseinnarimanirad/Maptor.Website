@@ -169,4 +169,19 @@
   <data name="Home.VideoCta" xml:space="preserve">
     <value>باز کردن این نمونه</value>
   </data>
+  <data name="Gallery.Title" xml:space="preserve">
+    <value>گالری را اجرا کنید</value>
+  </data>
+  <data name="Gallery.Text" xml:space="preserve">
+    <value>همهٔ نمونه‌های WPF در یک برنامهٔ ویندوزی. فایل را از حالت فشرده خارج کنید و IRI.Maptor.Samples.Wpf.Gallery.exe را اجرا کنید؛ نیازی به نصب .NET نیست.</value>
+  </data>
+  <data name="Gallery.Notes" xml:space="preserve">
+    <value>ویندوز ۱۰ یا ۱۱، ۶۴ بیتی، حدود ۸۵ مگابایت. برنامه امضای دیجیتال ندارد و ممکن است ویندوز پیش از اولین اجرا بپرسد: More info و سپس Run anyway را انتخاب کنید.</value>
+  </data>
+  <data name="Gallery.Download" xml:space="preserve">
+    <value>دانلود برای ویندوز</value>
+  </data>
+  <data name="Gallery.Releases" xml:space="preserve">
+    <value>یادداشت‌های انتشار و نسخه‌های دیگر</value>
+  </data>
 </root>

@@ -33,7 +33,11 @@
             <figure class="video video--home">
                 <video controls preload="metadata" playsinline><source src="@(film)#t=3" type="video/@(film.EndsWith(".webm") ? "webm" : "mp4")" /></video>
             </figure>
-            <p><a class="btn" href="/@Culture/docs/@filmed.Slug">@T["Home.VideoCta"]</a></p>
+            <p class="actions">
+                <a class="btn btn--primary" href="@SiteOptions.GalleryDownloadUrl" rel="noopener">@T["Gallery.Download"]</a>
+                <a class="btn" href="/@Culture/docs/@filmed.Slug">@T["Home.VideoCta"]</a>
+            </p>
+            <p class="muted small">@T["Gallery.Notes"]</p>
         </div>
     </section>
 }

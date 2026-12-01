@@ -5,6 +5,9 @@ public sealed class SiteOptions
     public string Name { get; set; } = "Maptor";
     public string GitHubUrl { get; set; } = "https://github.com/hosseinnarimanirad/Maptor";
     public string NuGetSearchUrl { get; set; } = "https://www.nuget.org/packages?q=IRI.Maptor";
+    /// <summary>The newest gallery for Windows: the asset of the latest release whose name has no version in it.</summary>
+    public string GalleryDownloadUrl { get; set; } = "https://github.com/hosseinnarimanirad/Maptor/releases/latest/download/MaptorGallery-win-x64.zip";
+    public string ReleasesUrl { get; set; } = "https://github.com/hosseinnarimanirad/Maptor/releases/latest";
     public string DefaultCulture { get; set; } = "en";
     /// <summary>Bound from configuration; left empty here because the binder appends to defaults instead of replacing them.</summary>
     public string[] Cultures { get; set; } = [];
