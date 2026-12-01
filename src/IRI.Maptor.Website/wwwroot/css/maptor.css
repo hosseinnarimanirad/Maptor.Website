@@ -78,6 +78,8 @@ pre code { background: none; padding: 0; color: inherit; font-size: .9rem; }
 .grid { display: grid; gap: 1rem; }
 .grid--4 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+/* the six samples of the home page: three to a row where there is room, so the rows are even */
+@media (min-width: 900px) { .grid--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem; color: var(--ink); }
 .card h3 { margin-top: .25rem; } .card p { margin: 0; color: var(--ink-2); font-size: .95rem; }
 .card--link:hover { text-decoration: none; border-color: var(--moss-500); box-shadow: 0 2px 12px rgba(33,28,19,.06); }
@@ -85,6 +87,7 @@ pre code { background: none; padding: 0; color: inherit; font-size: .9rem; }
 .card__badge { display: inline-block; margin-inline-start: .4rem; padding: .05rem .45rem; border-radius: 999px; background: var(--moss-100); color: var(--moss-700); font-size: .72rem; font-weight: 600; vertical-align: middle; white-space: nowrap; }
 .video { margin: 1.25rem 0; }
 .video video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper-2); }
+.video--home { max-width: 960px; }
 .video figcaption { margin-top: .4rem; color: var(--ink-2); font-size: .9rem; }
 .tiers { display: grid; gap: .75rem; max-width: 760px; }
 .tier { display: block; padding: 1rem 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-inline-start-width: 6px; }

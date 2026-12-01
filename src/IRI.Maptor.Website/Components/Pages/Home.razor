@@ -20,6 +20,24 @@
     </div>
 </section>
 
+@{
+    var filmed = Content.FeaturedSamples().FirstOrDefault(Content.HasVideo);
+    var film = filmed is null ? null : Content.VideoOf(filmed);
+}
+@if (filmed is not null && film is not null)
+{
+    <section class="section section--alt">
+        <div class="container">
+            <h2>@T["Home.VideoTitle"]</h2>
+            <p class="lead-sm">@FirstSentence(filmed.Summary)</p>
+            <figure class="video video--home">
+                <video controls preload="metadata" playsinline><source src="@(film)#t=3" type="video/@(film.EndsWith(".webm") ? "webm" : "mp4")" /></video>
+            </figure>
+            <p><a class="btn" href="/@Culture/docs/@filmed.Slug">@T["Home.VideoCta"]</a></p>
+        </div>
+    </section>
+}
+
 <section class="section">
     <div class="container">
         <h2>@T["Home.PillarsTitle"]</h2>
@@ -48,12 +66,12 @@
     <div class="container">
         <h2>@T["Home.SamplesTitle"]</h2>
         <p class="lead-sm">@T["Home.SamplesLead"]</p>
-        <div class="grid grid--3">
-            @foreach (var s in Content.ByKind("sample").Where(s => s.Slug.Contains("/samples/") && Content.HasScreenshot(s)).Take(3))
+        <div class="grid grid--3 grid--featured">
+            @foreach (var s in Content.FeaturedSamples())
             {
                 <a class="card card--link" href="/@Culture/docs/@s.Slug">
                     <img class="card__img" src="/content/@s.Slug/screenshot.png" alt="" loading="lazy" />
-                    <h3>@s.Title</h3>
+                    <h3>@s.Title @if (Content.HasVideo(s)) { <span class="card__badge" title="@T["Samples.HasVideo"]">▶ @T["Samples.Video"]</span> }</h3>
                     <p>@s.Summary</p>
                 </a>
             }
@@ -64,4 +82,14 @@
 
 @code {
     [Parameter] public string Culture { get; set; } = "en";
+
+    // the summary of a sample goes on to describe its page; under the video only what the feature does is wanted
+    private static string? FirstSentence(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+
+        var end = text.IndexOf(". ", StringComparison.Ordinal);
+
+        return end < 0 ? text : text[..(end + 1)];
+    }
 }

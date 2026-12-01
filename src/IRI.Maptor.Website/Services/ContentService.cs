@@ -107,6 +107,38 @@ public sealed class ContentService
     public bool HasScreenshot(ContentIndexEntry entry)
         => File.Exists(Path.Combine(_assetsRoot, entry.Slug.Replace('/', Path.DirectorySeparatorChar), "screenshot.png"));
 
+    /// <summary>
+    /// The samples of the home page: the ones named in <see cref="SiteOptions.FeaturedSamples"/>, in that order,
+    /// as far as they exist and have a screenshot. When none is named (or none is found) the first three
+    /// samples with a screenshot are shown, so the section is never empty.
+    /// </summary>
+    public IReadOnlyList<ContentIndexEntry> FeaturedSamples()
+    {
+        var samples = ByKind("sample").Where(s => s.Slug.Contains("/samples/") && HasScreenshot(s)).ToList();
+
+        var featured = _options.FeaturedSamples
+            .Select(name => samples.FirstOrDefault(s => s.Slug.EndsWith("/samples/" + name, StringComparison.OrdinalIgnoreCase)))
+            .Where(s => s is not null)
+            .Select(s => s!)
+            .Distinct()
+            .ToList();
+
+        return featured.Count > 0 ? featured : samples.Take(3).ToList();
+    }
+
+    /// <summary>The site address of the page's video (the first one among its ingested assets), or null.</summary>
+    public string? VideoOf(ContentIndexEntry entry)
+    {
+        var folder = Path.Combine(_assetsRoot, entry.Slug.Replace('/', Path.DirectorySeparatorChar));
+
+        var file = Directory.Exists(folder)
+            ? Directory.EnumerateFiles(folder).OrderBy(f => f, StringComparer.Ordinal)
+                .FirstOrDefault(f => Path.GetExtension(f).ToLowerInvariant() is ".mp4" or ".webm")
+            : null;
+
+        return file is null ? null : $"/content/{entry.Slug}/{Uri.EscapeDataString(Path.GetFileName(file))}";
+    }
+
     /// <summary>Whether the page has a video among its ingested assets; its card then shows a play mark.</summary>
     public bool HasVideo(ContentIndexEntry entry)
     {

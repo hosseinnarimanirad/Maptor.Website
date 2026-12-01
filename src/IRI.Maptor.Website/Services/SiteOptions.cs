@@ -9,6 +9,12 @@ public sealed class SiteOptions
     /// <summary>Bound from configuration; left empty here because the binder appends to defaults instead of replacing them.</summary>
     public string[] Cultures { get; set; } = [];
 
+    /// <summary>
+    /// The samples shown on the home page, in this order: the folder names of gallery samples ("Snapping",
+    /// "DayNight"). Bound from configuration and empty here, for the same reason as <see cref="Cultures"/>.
+    /// </summary>
+    public string[] FeaturedSamples { get; set; } = [];
+
     public void Normalise()
     {
         Cultures = Cultures.Select(c => c.ToLowerInvariant()).Distinct().ToArray();

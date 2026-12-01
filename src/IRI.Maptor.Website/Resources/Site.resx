@@ -163,4 +163,10 @@
   <data name="Samples.HasVideo" xml:space="preserve">
     <value>This sample has a video</value>
   </data>
+  <data name="Home.VideoTitle" xml:space="preserve">
+    <value>See it in action</value>
+  </data>
+  <data name="Home.VideoCta" xml:space="preserve">
+    <value>Open this sample</value>
+  </data>
 </root>
