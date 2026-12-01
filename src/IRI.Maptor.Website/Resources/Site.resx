@@ -157,4 +157,10 @@
   <data name="Footer.Tagline" xml:space="preserve">
     <value>An open-source spatial framework.</value>
   </data>
+  <data name="Samples.Video" xml:space="preserve">
+    <value>video</value>
+  </data>
+  <data name="Samples.HasVideo" xml:space="preserve">
+    <value>This sample has a video</value>
+  </data>
 </root>

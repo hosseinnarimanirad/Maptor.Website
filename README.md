@@ -57,6 +57,14 @@ that builds the site. The private repository reaches the public one through
 - Run the tool whenever the library's `master` changes or a release is tagged; pass
   `--label v2.12.0` so the footer shows the release rather than a commit hash. The CI workflow of
   the public repository will do this on push to `master` / on release and publish the result.
+- **Videos.** Videos are not kept in the Maptor repository. Drop the file into the description of its
+  `media` release on GitHub (or into any comment box): GitHub gives it an address of the form
+  `https://github.com/user-attachments/assets/<id>`. Put that address alone on a line of the README. GitHub
+  shows a player there, and so does the site (its still picture is a frame of the video); the sample's
+  card gets a "video" mark. A line that is nothing but a link to an `.mp4` or `.webm` file, as in
+  `[Watch the video](clip.mp4)`, becomes a player on the site too.
+  The site serves its own copy: the ingest tool keeps the files in `media-cache/` (git-ignored, beside this
+  README) and downloads each one there the first time.
 - Persian translations of hand-written pages live in `Content/fa/pages/`. Library docs are served
   in English under the Persian UI until a translation exists.
 

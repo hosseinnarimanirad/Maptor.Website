@@ -486,3 +486,5 @@ src/IRI.Maptor.Website/Content/en/docs/
 src/IRI.Maptor.Website/Content/index.json
 src/IRI.Maptor.Website/wwwroot/content/
 maptor.version
+# videos the ingest tool downloaded (or that were put here by hand) for the pages that show one
+media-cache/

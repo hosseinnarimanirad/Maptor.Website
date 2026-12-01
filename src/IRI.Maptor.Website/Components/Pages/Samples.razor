@@ -25,7 +25,7 @@
                         {
                             <img class="card__img" src="/content/@s.Slug/screenshot.png" alt="" loading="lazy" />
                         }
-                        <h3>@s.Title</h3>
+                        <h3>@s.Title @if (Content.HasVideo(s)) { <span class="card__badge" title="@T["Samples.HasVideo"]">▶ @T["Samples.Video"]</span> }</h3>
                         <p>@s.Summary</p>
                     </a>
                 }

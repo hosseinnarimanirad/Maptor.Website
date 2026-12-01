@@ -107,6 +107,15 @@ public sealed class ContentService
     public bool HasScreenshot(ContentIndexEntry entry)
         => File.Exists(Path.Combine(_assetsRoot, entry.Slug.Replace('/', Path.DirectorySeparatorChar), "screenshot.png"));
 
+    /// <summary>Whether the page has a video among its ingested assets; its card then shows a play mark.</summary>
+    public bool HasVideo(ContentIndexEntry entry)
+    {
+        var folder = Path.Combine(_assetsRoot, entry.Slug.Replace('/', Path.DirectorySeparatorChar));
+
+        return Directory.Exists(folder)
+            && Directory.EnumerateFiles(folder).Any(f => Path.GetExtension(f).ToLowerInvariant() is ".mp4" or ".webm");
+    }
+
     public IEnumerable<ContentIndexEntry> Children(string slug)
     {
         var prefix = slug.Trim('/') + "/";

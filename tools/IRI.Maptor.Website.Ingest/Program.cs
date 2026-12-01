@@ -123,7 +123,7 @@ sealed class Ingest(IngestOptions o)
 
         WriteVersion();
 
-        Console.WriteLine($"{docs.Count} pages, {_assetsCopied} assets -> {o.SitePath}");
+        Console.WriteLine($"{docs.Count} pages, {_assetsCopied} assets, {_videos} videos -> {o.SitePath}");
         foreach (var g in docs.GroupBy(d => d.Kind).OrderBy(g => g.Key))
             Console.WriteLine($"  {g.Key,-8} {g.Count()}");
 
@@ -158,9 +158,163 @@ sealed class Ingest(IngestOptions o)
 
         var title = Regex.Match(text, @"^#\s+(.+)$", RegexOptions.Multiline) is { Success: true } h ? h.Groups[1].Value.Trim() : folderName;
         var summary = Summary(text);
-        var body = RewriteLinks(text, dir, slug);
+        var body = RewriteLinks(EmbedVideos(text, dir, slug), dir, slug);
 
         return new Doc(dir, slug, kind, tier, title, summary, nuget, body);
+    }
+
+    // ------------------------------------------------------------------ videos
+
+    // a line that is nothing but a link to a video: [Watch the video (53 s)](https://.../snapping.mp4)
+    static readonly Regex VideoLine = new(@"^[ \t]*\[([^\]]+)\]\(([^)\s]+\.(mp4|webm))\)[ \t]*$", RegexOptions.Compiled | RegexOptions.Multiline | RegexOptions.IgnoreCase);
+
+    readonly string _mediaCache = Path.GetFullPath(Path.Combine(o.SitePath, "..", "..", "media-cache"));
+    int _videos;
+
+    /// <summary>
+    /// Turns a line that only links to a video into a player. The site serves its own copy of the file, so the
+    /// player does not depend on another server: a file in the repository is copied; a web address is taken from
+    /// the media-cache folder beside the site, and downloaded into it the first time. When neither works the
+    /// player points at the web address itself.
+    /// </summary>
+    string EmbedVideos(string text, string readmeDir, string slug) => EmbedAttachedVideos(EmbedLinkedVideos(text, readmeDir, slug), slug);
+
+    // a line that is nothing but the address GitHub gives a video dropped into a README, an issue or a release:
+    // GitHub shows a player for it, and so does the site
+    static readonly Regex AttachedVideoLine = new(@"^[ \t]*(https://github\.com/user-attachments/assets/([0-9a-f-]{36}))[ \t]*$", RegexOptions.Compiled | RegexOptions.Multiline | RegexOptions.IgnoreCase);
+
+    /// <summary>
+    /// The same for a GitHub attachment. The address has no file name and can be a picture as well, so the file
+    /// is kept in the media cache as "&lt;id&gt;.mp4" or "&lt;id&gt;.webm" by what the server says it is; anything else is
+    /// left as the plain address.
+    /// </summary>
+    string EmbedAttachedVideos(string text, string slug) => AttachedVideoLine.Replace(text, m =>
+    {
+        var url = m.Groups[1].Value;
+        var id = m.Groups[2].Value.ToLowerInvariant();
+
+        var local = new[] { "mp4", "webm" }.Select(e => Path.Combine(_mediaCache, $"{id}.{e}")).FirstOrDefault(File.Exists)
+                    ?? DownloadAttachment(url, id);
+
+        if (local is null)
+            return m.Value;
+
+        var type = Path.GetExtension(local).TrimStart('.');
+        var src = CopyAsset(local, slug, Path.GetFileName(local));
+
+        _videos++;
+
+        return $"\n<figure class=\"video\">\n<video controls preload=\"metadata\" playsinline><source src=\"{src}#t=3\" type=\"video/{type}\"></video>\n</figure>\n";
+    });
+
+    string? DownloadAttachment(string url, string id)
+    {
+        try
+        {
+            Directory.CreateDirectory(_mediaCache);
+
+            using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("maptor-website-ingest");
+
+            using var response = http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult();
+
+            var type = response.Content.Headers.ContentType?.MediaType;
+
+            if (!response.IsSuccessStatusCode || type is not ("video/mp4" or "video/webm"))
+            {
+                Console.Error.WriteLine($"warning: {url} is not a video the site can play ({(int)response.StatusCode}, {type}); left as it is");
+                return null;
+            }
+
+            var cached = Path.Combine(_mediaCache, $"{id}.{type["video/".Length..]}");
+            var temp = cached + ".part";
+            using (var file = File.Create(temp))
+                response.Content.CopyToAsync(file).GetAwaiter().GetResult();
+            File.Move(temp, cached, overwrite: true);
+
+            Console.WriteLine($"downloaded {Path.GetFileName(cached)} into the media cache");
+            return cached;
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"warning: could not download {url}: {ex.Message}");
+            return null;
+        }
+    }
+
+    string EmbedLinkedVideos(string text, string readmeDir, string slug) => VideoLine.Replace(text, m =>
+    {
+        var caption = m.Groups[1].Value;
+        var target = m.Groups[2].Value;
+        var type = m.Groups[3].Value.ToLowerInvariant();
+
+        var isWeb = Regex.IsMatch(target, @"^https?://", RegexOptions.IgnoreCase);
+        var fileName = Path.GetFileName(isWeb ? new Uri(target).AbsolutePath : target);
+        var local = isWeb ? CachedVideo(target, fileName) : Path.Combine(o.RepoPath, Normalize(readmeDir + "/" + Uri.UnescapeDataString(target)).Replace('/', Path.DirectorySeparatorChar));
+
+        string src;
+
+        if (local is not null && File.Exists(local))
+        {
+            src = CopyAsset(local, slug, fileName);
+        }
+        else if (isWeb)
+        {
+            Console.Error.WriteLine($"warning: video not in the media cache and not downloadable, linked as it is: {target}");
+            src = target;
+        }
+        else
+        {
+            Console.Error.WriteLine($"warning: video file not found, left as a link: {readmeDir}/{target}");
+            return m.Value;
+        }
+
+        _videos++;
+
+        // No poster: the page's screenshot usually stands right above the player, and the same picture twice
+        // reads as a mistake. "#t=3" makes the browser show the frame at 3 seconds as the still picture, for
+        // which it reads only the start of the file (preload="metadata").
+        // An HTML block: blank lines around it, none inside.
+        return $"\n<figure class=\"video\">\n<video controls preload=\"metadata\" playsinline><source src=\"{src}#t=3\" type=\"video/{type}\"></video>\n<figcaption>{System.Net.WebUtility.HtmlEncode(caption)}</figcaption>\n</figure>\n";
+    });
+
+    string CopyAsset(string full, string slug, string file)
+    {
+        var dest = Path.Combine(_assetsOut, slug.Replace('/', Path.DirectorySeparatorChar), file);
+        Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+        if (!File.Exists(dest)) { File.Copy(full, dest); _assetsCopied++; }
+        return $"/content/{slug}/{Uri.EscapeDataString(file)}";
+    }
+
+    /// <summary>The file in the media cache; downloaded into it when it is not there yet. Null when that fails.</summary>
+    string? CachedVideo(string url, string fileName)
+    {
+        var cached = Path.Combine(_mediaCache, fileName);
+        if (File.Exists(cached)) return cached;
+
+        try
+        {
+            Directory.CreateDirectory(_mediaCache);
+
+            using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("maptor-website-ingest");
+
+            using var response = http.GetAsync(url).GetAwaiter().GetResult();
+            if (!response.IsSuccessStatusCode) return null;
+
+            var temp = cached + ".part";
+            using (var file = File.Create(temp))
+                response.Content.CopyToAsync(file).GetAwaiter().GetResult();
+            File.Move(temp, cached, overwrite: true);
+
+            Console.WriteLine($"downloaded {fileName} into the media cache");
+            return cached;
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"warning: could not download {url}: {ex.Message}");
+            return null;
+        }
     }
 
     /// <summary>src/Core/IRI.Maptor.Core.Graph/Search -> core/graph/search; samples/IRI.Maptor.Samples.Wpf.Gallery/Samples/GoTo -> samples/wpf.gallery/samples/goto</summary>
