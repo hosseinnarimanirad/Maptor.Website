@@ -14,6 +14,7 @@ builder.Services.AddLocalization(options => options.ResourcesPath = "Resources")
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<ContentService>();
 builder.Services.AddSingleton<MaptorVersion>();
+builder.Services.AddSingleton<AssetVersion>();
 builder.Services.AddRazorComponents();
 
 var app = builder.Build();
