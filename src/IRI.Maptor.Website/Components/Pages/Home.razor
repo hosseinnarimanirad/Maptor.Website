@@ -21,21 +21,33 @@
 </section>
 
 @{
-    var filmed = Content.FeaturedSamples().FirstOrDefault(Content.HasVideo);
-    var film = filmed is null ? null : Content.VideoOf(filmed);
+    // the videos of the first two featured samples that have one, side by side
+    var films = Content.FeaturedSamples()
+        .Select(s => (Sample: s, Film: Content.VideoOf(s)))
+        .Where(f => f.Film is not null)
+        .Take(2)
+        .ToList();
 }
-@if (filmed is not null && film is not null)
+@if (films.Count > 0)
 {
     <section class="section section--alt">
         <div class="container">
             <h2>@T["Home.VideoTitle"]</h2>
-            <p class="lead-sm">@FirstSentence(filmed.Summary)</p>
-            <figure class="video video--home">
-                <video controls preload="metadata" playsinline><source src="@(film)#t=3" type="video/@(film.EndsWith(".webm") ? "webm" : "mp4")" /></video>
-            </figure>
+            <div class="videos">
+                @foreach (var (sample, film) in films)
+                {
+                    <figure class="video video--home">
+                        <video controls preload="metadata" playsinline><source src="@(film)#t=3" type="video/@(film!.EndsWith(".webm") ? "webm" : "mp4")" /></video>
+                        <figcaption>
+                            <strong>@sample.Title</strong>
+                            <span dir="auto">@FirstSentence(sample.Summary)</span>
+                            <a href="/@Culture/docs/@sample.Slug">@T["Home.VideoCta"]</a>
+                        </figcaption>
+                    </figure>
+                }
+            </div>
             <p class="actions">
                 <a class="btn btn--primary" href="@SiteOptions.GalleryDownloadUrl" rel="noopener">@T["Gallery.Download"]</a>
-                <a class="btn" href="/@Culture/docs/@filmed.Slug">@T["Home.VideoCta"]</a>
             </p>
             <p class="muted small">@T["Gallery.Notes"]</p>
         </div>
