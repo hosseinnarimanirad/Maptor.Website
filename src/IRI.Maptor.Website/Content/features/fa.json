@@ -1,0 +1,377 @@
+{
+  "groups": [
+    {
+      "id": "map",
+      "title": "نقشه و ویرایش",
+      "lead": "کنترل نقشهٔ WPF با ابزارهای یک GIS دسکتاپ.",
+      "items": [
+        {
+          "title": "کنترل نقشه",
+          "slug": "presentation/wpf",
+          "text": "MapViewer در WPF: لایه‌ها، نقشه‌های پایهٔ تایل، نشانگرها و یک مدل MVVM برای راه‌اندازی آن."
+        },
+        {
+          "title": "ترسیم و ویرایش",
+          "slug": "samples/wpf.gallery/samples/editgeometry",
+          "text": "ترسیم و ویرایش خط و چندضلعی، با خطوط راهنما، ورود طول و زاویه و برچسب‌های طول جابه‌جاشدنی."
+        },
+        {
+          "title": "چسبندگی",
+          "slug": "samples/wpf.gallery/samples/snapping",
+          "text": "هنگام ترسیم، اندازه‌گیری یا ویرایش، نقطه‌ای که نزدیک چیزی روی نقشه باشد روی آن می‌نشیند."
+        },
+        {
+          "title": "اندازه‌گیری",
+          "slug": "samples/wpf.gallery/samples/measurement",
+          "text": "اندازه‌گیری طول و مساحت؛ مقدار با هر کلیک روی نقشه نوشته می‌شود."
+        },
+        {
+          "title": "نمادگذاری با SLD",
+          "slug": "presentation/wpf/views/symbology/sld",
+          "text": "ساخت و ویرایش سبک‌های OGC SLD 1.0.0 در نماهای آمادهٔ WPF."
+        },
+        {
+          "title": "برچسب‌ها",
+          "slug": "samples/wpf.gallery/samples/labeling",
+          "text": "برچسب نقطه، خط و چندضلعی، جای‌گذاری‌شده با موتور برچسب‌گذاری مپتور."
+        },
+        {
+          "title": "راهنمای نقشه",
+          "slug": "samples/wpf.gallery/samples/maplegend",
+          "text": "فهرست لایه‌ها: نمایش و پنهان‌کردن، نمونهٔ نماد و فرمان‌های هر لایه."
+        },
+        {
+          "title": "شناسایی",
+          "slug": "samples/wpf.gallery/samples/identify",
+          "text": "روی نقشه کلیک کنید تا همهٔ لایه‌ها و عارضه‌های آن نقطه با ویژگی‌هایشان دیده شوند."
+        },
+        {
+          "title": "جدول ویژگی‌ها",
+          "slug": "samples/wpf.gallery/samples/attributetable",
+          "text": "جدولی از عارضه‌های هر لایه؛ انتخاب سطر آن را برجسته می‌کند و دوبار کلیک به آن زوم می‌کند."
+        },
+        {
+          "title": "نشانگرها",
+          "slug": "samples/wpf.gallery/samples/mapmarkers",
+          "text": "هر عنصر WPF را در یک موقعیت جغرافیایی قرار دهید."
+        },
+        {
+          "title": "رسترها",
+          "slug": "samples/wpf.gallery/samples/rasters",
+          "text": "شبکه‌های ارتفاعی با طیف رنگی و سایه‌روشن."
+        },
+        {
+          "title": "نقشهٔ پایهٔ PMTiles",
+          "slug": "samples/wpf.gallery/samples/pmtilesbasemap",
+          "text": "یک آرشیو PMTiles به‌عنوان نقشهٔ پایه."
+        },
+        {
+          "title": "۱۵ زبان",
+          "slug": "samples/wpf.gallery/samples/localization",
+          "text": "تغییر زبان رابط در زمان اجرا؛ فارسی و عربی راست‌به‌چپ."
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "کیفیت داده و کار گروهی",
+      "lead": "داده را درست نگه دارید و بگذارید چند نفر با خیال راحت ویرایشش کنند.",
+      "items": [
+        {
+          "title": "بررسی توپولوژی",
+          "slug": "samples/wpf.gallery/samples/topology",
+          "text": "قاعده‌ها می‌گویند دادهٔ درست چه شکلی دارد؛ بررسی هر جایی را که داده قاعده‌ای را می‌شکند فهرست می‌کند."
+        },
+        {
+          "title": "قاعده‌های توپولوژی",
+          "slug": "core/topology",
+          "text": "نقطه روی خط، رسیدن سر خط‌ها به هم، تکراری‌ها، هم‌پوشانی‌ها و شکاف‌های باریک، گزارش‌شده با پیشنهاد اصلاح."
+        },
+        {
+          "title": "نسخه‌بندی",
+          "slug": "core/versioning",
+          "text": "ویرایش‌ها پیشنهاد می‌شوند؛ بازبین یکی از پیشنهادهای رقیب را برمی‌گزیند، تأییدکننده ثبتش می‌کند و تاریخچه می‌ماند."
+        },
+        {
+          "title": "ذخیره‌سازی نسخه‌بندی",
+          "slug": "infrastructure/versioning",
+          "text": "ذخیره‌سازی نسخه‌بندی با EF Core: با یک فراخوانی به DbContext شما افزوده می‌شود."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "قالب‌ها",
+      "lead": "خواندن و نوشتن قالب‌های رایج GIS و CAD با کد مدیریت‌شده.",
+      "items": [
+        {
+          "title": "Shapefile",
+          "slug": "core/shapefileformat",
+          "text": "خواندن و نوشتن SHP، SHX، DBF و PRJ."
+        },
+        {
+          "title": "GeoJSON",
+          "slug": "core/spatial/io/geojsonformat",
+          "text": "عارضه‌های RFC 7946، به و از هندسه‌های مپتور."
+        },
+        {
+          "title": "File Geodatabase",
+          "slug": "core/filegdb",
+          "text": "خواندن پوشه‌های ‎.gdb، بدون GDAL و بدون API اسری."
+        },
+        {
+          "title": "GeoPackage و MBTiles",
+          "slug": "infrastructure/sqlite",
+          "text": "عارضه‌ها و تایل‌ها در فایل‌های SQLite، برای نقشهٔ آفلاین."
+        },
+        {
+          "title": "DWG",
+          "slug": "core/spatial/io/dwg",
+          "text": "خواندن نقشه‌های اتوکد، از صفر نوشته‌شده؛ همان نتیجهٔ ذخیرهٔ نقشه به DXF."
+        },
+        {
+          "title": "DXF",
+          "slug": "core/spatial/io/dxf",
+          "text": "خواندن و نوشتن نقشه‌های DXF، با رنگ و پرشدگی."
+        },
+        {
+          "title": "GeoParquet",
+          "slug": "core/geoparquet",
+          "text": "خواندن و نوشتن عارضه‌ها در قالب ستونی Parquet."
+        },
+        {
+          "title": "PMTiles",
+          "slug": "core/spatial/io/pmtiles",
+          "text": "خواندن و نوشتن آرشیوهای PMTiles v3 از تایل‌های برداری یا رستری."
+        },
+        {
+          "title": "تایل‌های برداری",
+          "slug": "core/spatial/io/vectortiles",
+          "text": "خواندن تایل‌های برداری Mapbox ‏(.mvt و .pbf) به هندسه."
+        },
+        {
+          "title": "KML و KMZ",
+          "slug": "core/ogc/kml",
+          "text": "مکان‌نماها، پوشه‌ها و سبک‌های OGC KML 2.2."
+        },
+        {
+          "title": "Esri JSON",
+          "slug": "core/spatial/io/esrijson",
+          "text": "قالب هندسه و عارضهٔ API رست ArcGIS."
+        },
+        {
+          "title": "TopoJSON",
+          "slug": "core/spatial/io/topojson",
+          "text": "خواندن و نوشتن GeoJSON با رمزگذاری توپولوژیک."
+        },
+        {
+          "title": "WKT و WKB",
+          "slug": "core/spatial/io/ogcsfa",
+          "text": "رمزگذاری متنی و دودویی OGC Simple Features."
+        },
+        {
+          "title": "قالب‌های دیگر",
+          "slug": "core/spatial",
+          "text": "SVG، EPS، GPX، زمین Cesium، فراداده GeoTIFF، فایل‌های world و قالب‌های دیگر."
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "پایگاه‌های داده",
+      "lead": "دادهٔ مکانی از پایگاه‌داده‌هایی که همین حالا دارید.",
+      "items": [
+        {
+          "title": "SQL Server",
+          "slug": "infrastructure/sqlserver",
+          "text": "خواندن عارضه‌ها از ستون‌های geometry و geography."
+        },
+        {
+          "title": "PostgreSQL و PostGIS",
+          "slug": "infrastructure/postgresql",
+          "text": "خواندن عارضه‌ها از ستون‌های هندسی PostGIS، با Npgsql."
+        },
+        {
+          "title": "EF Core",
+          "slug": "infrastructure/efcore",
+          "text": "نگاشت ستون‌های مکانی به هندسه‌های مپتور در EF Core، برای SQL Server و PostGIS، بدون NetTopologySuite."
+        },
+        {
+          "title": "ژئودیتابیس شخصی",
+          "slug": "infrastructure/personalgdb",
+          "text": "خواندن ژئودیتابیس‌های شخصی اسری (‎.mdb) از ArcGIS 10 و 11."
+        },
+        {
+          "title": "لایه از Web API",
+          "slug": "infrastructure/webapi",
+          "text": "بارگذاری عارضه‌ها از یک API ‏HTTP در یک لایهٔ ویرایش‌پذیر."
+        }
+      ]
+    },
+    {
+      "id": "crs",
+      "title": "سیستم‌های مختصات",
+      "lead": "دیتوم‌ها، تصویرها و شبکه‌ها، سنجیده با PROJ.",
+      "items": [
+        {
+          "title": "تصویرهای نقشه",
+          "slug": "core/spatialreferencesystem/mapprojections",
+          "text": "UTM، مرکاتور، لامبرت، آلبرس، سمتی، استریوگرافیک و هوتین، هر کدام سنجیده با PROJ."
+        },
+        {
+          "title": "بیضوی‌ها و دیتوم‌ها",
+          "slug": "core/spatialreferencesystem/models",
+          "text": "بیضوی‌های آماده و تبدیل دیتوم."
+        },
+        {
+          "title": "سیستم‌های مختصات",
+          "slug": "core/spatialreferencesystem/coordinatesystems",
+          "text": "مختصات ژئودتیک، دکارتی و تصویری و تبدیل میان آن‌ها."
+        },
+        {
+          "title": "شبکه‌های نقشه",
+          "slug": "core/spatial/helpers/mapgrids",
+          "text": "شبکهٔ جغرافیایی، UTM، MGRS و شبکهٔ تصویری روی نمای نقشه."
+        },
+        {
+          "title": "جدول‌های ژئودزی",
+          "slug": "samples/core/geodesy",
+          "text": "هر رقم اعشار مختصات چه اندازه زمین است، و هر پیکسل تایل چند متر."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "تحلیل",
+      "lead": "الگوریتم‌های هندسی، نمایه‌ها و آمار.",
+      "items": [
+        {
+          "title": "تحلیل مکانی",
+          "slug": "core/spatial/analysis",
+          "text": "پوستهٔ محدب، ساده‌سازی خط، گزاره‌های توپولوژیک و ساخت شبکه."
+        },
+        {
+          "title": "دلونی و ورونوی",
+          "slug": "samples/wpf.gallery/samples/delaunayvoronoi",
+          "text": "مثلث‌بندی نقاط پراکنده و رسم نمودار ورونوی آن‌ها."
+        },
+        {
+          "title": "نمایه‌های مکانی",
+          "slug": "core/spatial/advancedstructures",
+          "text": "نمایه‌های KdTree و RTree، و خوشه‌بندی نقاط."
+        },
+        {
+          "title": "درون‌یابی",
+          "slug": "core/spatial/analysis/interpolation",
+          "text": "برآورد مقدار میان اندازه‌گیری‌های پراکنده."
+        },
+        {
+          "title": "مدل‌های زمین",
+          "slug": "core/spatial/analysis/digitalterrainmodeling",
+          "text": "DEM شبکه‌ای و TIN، قابل تبدیل به یکدیگر."
+        },
+        {
+          "title": "منحنی‌های پرکنندهٔ فضا",
+          "slug": "core/spatial/analysis/sfc",
+          "text": "مرتب‌سازی و نمایه‌سازی داده‌های مکانی در امتداد منحنی‌های پرکنندهٔ فضا."
+        },
+        {
+          "title": "الگوریتم‌های گراف",
+          "slug": "core/graph",
+          "text": "پیمایش، کوتاه‌ترین مسیر، درخت پوشا و بیشتر، روی گراف‌های وزن‌دار."
+        },
+        {
+          "title": "یادگیری ماشین",
+          "slug": "core/machinelearning",
+          "text": "خوشه‌بندی، قواعد انجمنی، رگرسیون لجستیک و آمار توصیفی."
+        }
+      ]
+    },
+    {
+      "id": "ogc",
+      "title": "استانداردها و سرویس‌ها",
+      "lead": "استانداردهای OGC: خواندن توانایی‌ها، درخواست نقشه و عارضه، سبک‌دهی با SLD.",
+      "items": [
+        {
+          "title": "WMS",
+          "slug": "core/ogc/wms",
+          "text": "توانایی‌ها و درخواست نقشه برای WMS 1.1.1 و 1.3.0، با قاعده‌های ترتیب محورها."
+        },
+        {
+          "title": "WFS",
+          "slug": "core/ogc/wfs",
+          "text": "مدل شیء WFS 1.1.0 برای توانایی‌ها و درخواست‌ها."
+        },
+        {
+          "title": "GML",
+          "slug": "core/ogc/gml",
+          "text": "خواندن و نوشتن هندسه در هر دو گویش رایج GML."
+        },
+        {
+          "title": "SLD",
+          "slug": "core/ogc/sld",
+          "text": "سبک‌های SLD 1.0.0 به‌صورت مدل شیء، برای هر سرور یا کلاینت OGC."
+        },
+        {
+          "title": "همهٔ استانداردهای OGC",
+          "slug": "core/ogc",
+          "text": "KML و KMZ، GML، WMS، WFS، SLD، Filter Encoding و Simple Features در یک بسته."
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "title": "خورشید و ماهواره‌ها",
+      "lead": "نجوم موضعی و مدارها، بدون اینترنت.",
+      "items": [
+        {
+          "title": "خورشید",
+          "slug": "core/astronomy",
+          "text": "موقعیت خورشید، طلوع، غروب، ظهر خورشیدی و شفق، برای هر مکان و تاریخ."
+        },
+        {
+          "title": "روز و شب",
+          "slug": "samples/wpf.gallery/samples/daynight",
+          "text": "نیمهٔ شب و نوارهای شفق روی نقشه، زنده یا روی خط زمان."
+        },
+        {
+          "title": "ماهواره‌ها",
+          "slug": "core/satellite",
+          "text": "انتشار SGP4 از عناصر مداری، کاملاً آفلاین، با رد زمینی و گذرها."
+        },
+        {
+          "title": "موقعیت ماهواره‌ها",
+          "slug": "samples/wpf.gallery/samples/satelliteposition",
+          "text": "ماهواره‌ها همین حالا کجا هستند، با به‌روزرسانی هر چند ثانیه."
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "title": "خروجی",
+      "lead": "نقشه و هندسه، بیرون از برنامه.",
+      "items": [
+        {
+          "title": "خروجی PDF",
+          "slug": "core/pdf",
+          "text": "یک هندسه به PDF برداری، یا صفحهٔ نقشهٔ آمادهٔ چاپ با تزئینات."
+        },
+        {
+          "title": "SVG",
+          "slug": "core/spatial/io/svg",
+          "text": "خواندن و نوشتن هندسه‌ها و عارضه‌ها به‌صورت SVG."
+        },
+        {
+          "title": "EPS",
+          "slug": "core/spatial/io/eps",
+          "text": "خواندن و نوشتن Encapsulated PostScript."
+        },
+        {
+          "title": "تبدیل و خروجی",
+          "slug": "samples/wpf.gallery/samples/convertexport",
+          "text": "یک لایه، یک قالب و یک سیستم مختصات انتخاب کنید و خروجی بگیرید."
+        }
+      ]
+    }
+  ]
+}

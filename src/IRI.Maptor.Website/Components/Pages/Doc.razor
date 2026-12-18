@@ -2,6 +2,11 @@
 @inject IHttpContextAccessor Http
 
 <CultureCookie />
+@if (string.IsNullOrEmpty(Slug))
+{
+    <DocsIndex Culture="@Culture" />
+    return;
+}
 @{
     var doc = Content.Get(Culture, "docs/" + Slug);
     var children = doc is null ? [] : Content.Children(doc.Slug[5..]).ToList();   // index slugs omit "docs/"

@@ -1,0 +1,377 @@
+{
+  "groups": [
+    {
+      "id": "map",
+      "title": "Map and editing",
+      "lead": "A WPF map control with the tools of a desktop GIS.",
+      "items": [
+        {
+          "title": "Map control",
+          "slug": "presentation/wpf",
+          "text": "The WPF MapViewer: layers, tile base maps, markers, and an MVVM model to drive it."
+        },
+        {
+          "title": "Drawing and editing",
+          "slug": "samples/wpf.gallery/samples/editgeometry",
+          "text": "Draw and edit lines and polygons, with guide lines, typed lengths and angles, and movable length labels."
+        },
+        {
+          "title": "Snapping",
+          "slug": "samples/wpf.gallery/samples/snapping",
+          "text": "While you draw, measure or edit, a point near something on the map jumps onto it."
+        },
+        {
+          "title": "Measurement",
+          "slug": "samples/wpf.gallery/samples/measurement",
+          "text": "Measure lengths and areas; the running value is drawn on the map as you click."
+        },
+        {
+          "title": "Symbology with SLD",
+          "slug": "presentation/wpf/views/symbology/sld",
+          "text": "Create and edit OGC SLD 1.0.0 styles in ready-made WPF views."
+        },
+        {
+          "title": "Labels",
+          "slug": "samples/wpf.gallery/samples/labeling",
+          "text": "Labels on points, lines and polygons, placed by Maptor's labelling engine."
+        },
+        {
+          "title": "Legend",
+          "slug": "samples/wpf.gallery/samples/maplegend",
+          "text": "The table of contents: visibility, symbology swatches and commands for each layer."
+        },
+        {
+          "title": "Identify",
+          "slug": "samples/wpf.gallery/samples/identify",
+          "text": "Click the map to see every layer and feature at that point, with their attributes."
+        },
+        {
+          "title": "Attribute table",
+          "slug": "samples/wpf.gallery/samples/attributetable",
+          "text": "A grid of each layer's features; select a row to highlight it, double-click to zoom."
+        },
+        {
+          "title": "Markers",
+          "slug": "samples/wpf.gallery/samples/mapmarkers",
+          "text": "Place any WPF element at a geographic position."
+        },
+        {
+          "title": "Rasters",
+          "slug": "samples/wpf.gallery/samples/rasters",
+          "text": "Elevation grids drawn as a colour ramp, shaded by a hillshade."
+        },
+        {
+          "title": "PMTiles base map",
+          "slug": "samples/wpf.gallery/samples/pmtilesbasemap",
+          "text": "A single PMTiles archive as the base map."
+        },
+        {
+          "title": "15 languages",
+          "slug": "samples/wpf.gallery/samples/localization",
+          "text": "Switch the UI language at run time; Persian and Arabic run right-to-left."
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "Data quality and teamwork",
+      "lead": "Keep data right, and let several people edit it safely.",
+      "items": [
+        {
+          "title": "Topology checks",
+          "slug": "samples/wpf.gallery/samples/topology",
+          "text": "Rules say what right data looks like; a check lists every place the data breaks one."
+        },
+        {
+          "title": "Topology rules",
+          "slug": "core/topology",
+          "text": "Points on lines, line ends that meet, duplicates, overlaps and slivers, reported as issues with proposed fixes."
+        },
+        {
+          "title": "Versioning",
+          "slug": "core/versioning",
+          "text": "Edits become proposals; a reviewer picks one of competing proposals, an approver commits it, and the history is kept."
+        },
+        {
+          "title": "Versioning storage",
+          "slug": "infrastructure/versioning",
+          "text": "EF Core persistence for versioning: one call adds it to your DbContext."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Formats",
+      "lead": "Read and write the common GIS and CAD formats in managed code.",
+      "items": [
+        {
+          "title": "Shapefile",
+          "slug": "core/shapefileformat",
+          "text": "Read and write SHP, SHX, DBF and PRJ."
+        },
+        {
+          "title": "GeoJSON",
+          "slug": "core/spatial/io/geojsonformat",
+          "text": "RFC 7946 features, to and from Maptor geometries."
+        },
+        {
+          "title": "File Geodatabase",
+          "slug": "core/filegdb",
+          "text": "Read .gdb folders, with no GDAL and no Esri API."
+        },
+        {
+          "title": "GeoPackage and MBTiles",
+          "slug": "infrastructure/sqlite",
+          "text": "Vector features and tiles in SQLite containers, for offline maps."
+        },
+        {
+          "title": "DWG",
+          "slug": "core/spatial/io/dwg",
+          "text": "Read AutoCAD drawings, written from scratch; the same result as the drawing saved as DXF."
+        },
+        {
+          "title": "DXF",
+          "slug": "core/spatial/io/dxf",
+          "text": "Read and write DXF drawings, with colours and fills."
+        },
+        {
+          "title": "GeoParquet",
+          "slug": "core/geoparquet",
+          "text": "Read and write vector features in the columnar Parquet format."
+        },
+        {
+          "title": "PMTiles",
+          "slug": "core/spatial/io/pmtiles",
+          "text": "Read and write PMTiles v3 archives of vector or raster tiles."
+        },
+        {
+          "title": "Vector tiles",
+          "slug": "core/spatial/io/vectortiles",
+          "text": "Decode Mapbox vector tiles (.mvt, .pbf) into geometries."
+        },
+        {
+          "title": "KML and KMZ",
+          "slug": "core/ogc/kml",
+          "text": "Placemarks, folders and styles of OGC KML 2.2."
+        },
+        {
+          "title": "Esri JSON",
+          "slug": "core/spatial/io/esrijson",
+          "text": "The geometry and feature format of the ArcGIS REST API."
+        },
+        {
+          "title": "TopoJSON",
+          "slug": "core/spatial/io/topojson",
+          "text": "Read and write topology-encoded GeoJSON."
+        },
+        {
+          "title": "WKT and WKB",
+          "slug": "core/spatial/io/ogcsfa",
+          "text": "The text and binary encodings of OGC Simple Features."
+        },
+        {
+          "title": "More formats",
+          "slug": "core/spatial",
+          "text": "SVG, EPS, GPX, Cesium terrain, GeoTIFF metadata, world files and more."
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "lead": "Spatial data from the databases you already run.",
+      "items": [
+        {
+          "title": "SQL Server",
+          "slug": "infrastructure/sqlserver",
+          "text": "Read features from geometry and geography columns."
+        },
+        {
+          "title": "PostgreSQL and PostGIS",
+          "slug": "infrastructure/postgresql",
+          "text": "Read features from PostGIS geometry columns, over Npgsql."
+        },
+        {
+          "title": "EF Core",
+          "slug": "infrastructure/efcore",
+          "text": "Map spatial columns to Maptor geometries in EF Core, for SQL Server and PostGIS, without NetTopologySuite."
+        },
+        {
+          "title": "Personal geodatabase",
+          "slug": "infrastructure/personalgdb",
+          "text": "Read Esri personal geodatabases (.mdb) of ArcGIS 10 and 11."
+        },
+        {
+          "title": "Web API layers",
+          "slug": "infrastructure/webapi",
+          "text": "Load features from an HTTP API into an editable map layer."
+        }
+      ]
+    },
+    {
+      "id": "crs",
+      "title": "Coordinate systems",
+      "lead": "Datums, projections and grids, checked against PROJ.",
+      "items": [
+        {
+          "title": "Map projections",
+          "slug": "core/spatialreferencesystem/mapprojections",
+          "text": "UTM, Mercator, Lambert, Albers, azimuthal, stereographic and Hotine, each checked against PROJ."
+        },
+        {
+          "title": "Ellipsoids and datums",
+          "slug": "core/spatialreferencesystem/models",
+          "text": "Predefined ellipsoids and datum transformations."
+        },
+        {
+          "title": "Coordinate systems",
+          "slug": "core/spatialreferencesystem/coordinatesystems",
+          "text": "Geodetic, Cartesian and projected coordinates and the conversions between them."
+        },
+        {
+          "title": "Map grids",
+          "slug": "core/spatial/helpers/mapgrids",
+          "text": "Graticule, UTM, MGRS and projected grids over the map view."
+        },
+        {
+          "title": "Geodesy tables",
+          "slug": "samples/core/geodesy",
+          "text": "How much ground a decimal place of a coordinate covers, and metres per tile pixel."
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "lead": "Geometry algorithms, indexes and statistics.",
+      "items": [
+        {
+          "title": "Spatial analysis",
+          "slug": "core/spatial/analysis",
+          "text": "Convex hulls, line simplification, topology predicates and network building."
+        },
+        {
+          "title": "Delaunay and Voronoi",
+          "slug": "samples/wpf.gallery/samples/delaunayvoronoi",
+          "text": "Triangulate scattered points and draw their Voronoi diagram."
+        },
+        {
+          "title": "Spatial indexes",
+          "slug": "core/spatial/advancedstructures",
+          "text": "KdTree and RTree indexes, and point clustering."
+        },
+        {
+          "title": "Interpolation",
+          "slug": "core/spatial/analysis/interpolation",
+          "text": "Estimate values between scattered measurements."
+        },
+        {
+          "title": "Terrain models",
+          "slug": "core/spatial/analysis/digitalterrainmodeling",
+          "text": "Grid DEMs and TINs, convertible both ways."
+        },
+        {
+          "title": "Space-filling curves",
+          "slug": "core/spatial/analysis/sfc",
+          "text": "Sort and index spatial data along space-filling curves."
+        },
+        {
+          "title": "Graph algorithms",
+          "slug": "core/graph",
+          "text": "Traversal, shortest paths, spanning trees and more, on weighted graphs."
+        },
+        {
+          "title": "Machine learning",
+          "slug": "core/machinelearning",
+          "text": "Clustering, association rules, logistic regression and descriptive statistics."
+        }
+      ]
+    },
+    {
+      "id": "ogc",
+      "title": "Standards and services",
+      "lead": "OGC standards: read capabilities, request maps and features, style with SLD.",
+      "items": [
+        {
+          "title": "WMS",
+          "slug": "core/ogc/wms",
+          "text": "Capabilities and map requests for WMS 1.1.1 and 1.3.0, with their axis-order rules."
+        },
+        {
+          "title": "WFS",
+          "slug": "core/ogc/wfs",
+          "text": "The WFS 1.1.0 object model for capabilities and requests."
+        },
+        {
+          "title": "GML",
+          "slug": "core/ogc/gml",
+          "text": "Read and write geometry in both widely used GML dialects."
+        },
+        {
+          "title": "SLD",
+          "slug": "core/ogc/sld",
+          "text": "SLD 1.0.0 styles as an object model, for any OGC server or client."
+        },
+        {
+          "title": "All OGC standards",
+          "slug": "core/ogc",
+          "text": "KML and KMZ, GML, WMS, WFS, SLD, Filter Encoding and Simple Features in one package."
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "title": "Sun and satellites",
+      "lead": "Positional astronomy and orbits, offline.",
+      "items": [
+        {
+          "title": "The Sun",
+          "slug": "core/astronomy",
+          "text": "Sun position, sunrise, sunset, solar noon and twilight, for any place and date."
+        },
+        {
+          "title": "Day and night",
+          "slug": "samples/wpf.gallery/samples/daynight",
+          "text": "The night side and the twilight bands on the map, live or along a timeline."
+        },
+        {
+          "title": "Satellites",
+          "slug": "core/satellite",
+          "text": "SGP4 propagation from orbital elements, fully offline, with ground tracks and passes."
+        },
+        {
+          "title": "Satellite positions",
+          "slug": "samples/wpf.gallery/samples/satelliteposition",
+          "text": "Where satellites are right now, redrawn every few seconds."
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "title": "Output",
+      "lead": "Maps and geometries out of the application.",
+      "items": [
+        {
+          "title": "PDF export",
+          "slug": "core/pdf",
+          "text": "One geometry to a vector PDF, or a print-ready map page with decorations."
+        },
+        {
+          "title": "SVG",
+          "slug": "core/spatial/io/svg",
+          "text": "Read and write geometries and features as SVG."
+        },
+        {
+          "title": "EPS",
+          "slug": "core/spatial/io/eps",
+          "text": "Read and write Encapsulated PostScript."
+        },
+        {
+          "title": "Convert and export",
+          "slug": "samples/wpf.gallery/samples/convertexport",
+          "text": "Pick a layer, a format and a CRS, and export."
+        }
+      ]
+    }
+  ]
+}

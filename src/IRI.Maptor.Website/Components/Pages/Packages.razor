@@ -3,9 +3,18 @@
 <CultureCookie />
 <SeoHead Title="@T["Packages.Title"]" Description="@T["Packages.Lead"]" />
 
+<PageHead Title="@T["Packages.Title"]" Lead="@T["Packages.Lead"]" />
+
 <div class="container">
-    <h1>@T["Packages.Title"]</h1>
-    <p class="lead-sm">@T["Packages.Lead"]</p>
+    <section class="section section--tight">
+        <h2>@T["Home.TiersTitle"]</h2>
+        <p class="lead-sm">@T["Home.TiersLead"]</p>
+        <div class="tiers">
+            <a class="tier tier--presentation" href="#presentation"><span class="tier__name mono">IRI.Maptor.Presentation</span><p>@T["Home.Tier.Presentation"]</p></a>
+            <a class="tier tier--infrastructure" href="#infrastructure"><span class="tier__name mono">IRI.Maptor.Infrastructure</span><p>@T["Home.Tier.Infrastructure"]</p></a>
+            <a class="tier tier--core" href="#core"><span class="tier__name mono">IRI.Maptor.Core</span><p>@T["Home.Tier.Core"]</p></a>
+        </div>
+    </section>
 
     @foreach (var tier in new[] { ("core", "Packages.Tier.Core"), ("infrastructure", "Packages.Tier.Infrastructure"), ("presentation", "Packages.Tier.Presentation") })
     {
@@ -16,13 +25,13 @@
             <h2><span class="mono">IRI.Maptor.@(char.ToUpper(tier.Item1[0]) + tier.Item1[1..])</span> <span class="muted">— @T[tier.Item2]</span></h2>
             <div class="table-wrap">
                 <table class="packages">
-                    <thead><tr><th>Package</th><th></th><th>@T["Packages.OnNuGet"]</th></tr></thead>
+                    <thead><tr><th>@T["Packages.Package"]</th><th></th><th>@T["Packages.OnNuGet"]</th></tr></thead>
                     <tbody>
                     @foreach (var p in packages)
                     {
                         <tr>
                             <td><a class="mono" href="/@Culture/docs/@p.Slug">@p.Title</a></td>
-                            <td class="muted">@p.Summary</td>
+                            <td class="muted" dir="auto">@p.Summary</td>
                             <td>
                                 @if (!string.IsNullOrEmpty(p.NuGetId))
                                 {

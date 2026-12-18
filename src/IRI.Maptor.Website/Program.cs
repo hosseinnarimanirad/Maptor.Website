@@ -13,6 +13,8 @@ builder.Services.AddSingleton(siteOptions);
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<ContentService>();
+builder.Services.AddSingleton<FeatureCatalog>();
+builder.Services.AddSingleton<SitemapWriter>();
 builder.Services.AddSingleton<MaptorVersion>();
 builder.Services.AddSingleton<AssetVersion>();
 builder.Services.AddRazorComponents();
@@ -42,6 +44,10 @@ app.UseRequestLocalization(new RequestLocalizationOptions
 });
 
 app.UseAntiforgery();
+
+static string BaseUrl(HttpRequest r) => $"{r.Scheme}://{r.Host}{r.PathBase}";
+app.MapGet("/sitemap.xml", (HttpRequest r, SitemapWriter w) => Results.Text(w.Sitemap(BaseUrl(r)), "application/xml"));
+app.MapGet("/robots.txt", (HttpRequest r) => Results.Text(SitemapWriter.Robots(BaseUrl(r)), "text/plain"));
 
 app.MapRazorComponents<App>();
 

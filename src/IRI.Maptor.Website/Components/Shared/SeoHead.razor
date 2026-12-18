@@ -1,12 +1,45 @@
+@inject NavigationManager Nav
+@* Title, description, canonical and language alternates, and the Open Graph / Twitter card of a page. *@
 <HeadContent>
     <title>@(string.IsNullOrEmpty(Title) ? "Maptor" : $"{Title} · Maptor")</title>
     @if (!string.IsNullOrEmpty(Description))
     {
         <meta name="description" content="@Description" />
     }
+    <link rel="canonical" href="@UrlFor(Culture)" />
+    @foreach (var c in SiteOptions.Cultures)
+    {
+        <link rel="alternate" hreflang="@c" href="@UrlFor(c)" />
+    }
+    <link rel="alternate" hreflang="x-default" href="@UrlFor(SiteOptions.DefaultCulture)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Maptor" />
+    <meta property="og:title" content="@(Title ?? "Maptor")" />
+    @if (!string.IsNullOrEmpty(Description)) { <meta property="og:description" content="@Description" /> }
+    <meta property="og:url" content="@UrlFor(Culture)" />
+    <meta property="og:image" content="@(Nav.BaseUri.TrimEnd('/') + Image)" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="@(Culture == "fa" ? "fa_IR" : "en_US")" />
+    <meta name="twitter:card" content="summary_large_image" />
 </HeadContent>
 
 @code {
     [Parameter] public string? Title { get; set; }
     [Parameter] public string? Description { get; set; }
+
+    /// <summary>The picture shown when the page is shared, a site path.</summary>
+    [Parameter] public string Image { get; set; } = "/img/og-maptor.png";
+
+    private string Culture => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
+    /// <summary>The same page in a culture, as an absolute address without query or fragment.</summary>
+    private string UrlFor(string culture)
+    {
+        var path = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0];
+        var slash = path.IndexOf('/');
+        var rest = slash < 0 ? "" : path[(slash + 1)..];
+        return $"{Nav.BaseUri}{culture}/{rest}";
+    }
 }

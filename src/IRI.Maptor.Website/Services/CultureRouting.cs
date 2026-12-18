@@ -36,7 +36,8 @@ public sealed class CultureRedirectMiddleware(RequestDelegate next, SiteOptions 
 
     private static bool IsFrameworkPath(PathString path) =>
         path.StartsWithSegments("/_framework") || path.StartsWithSegments("/_blazor") ||
-        path.StartsWithSegments("/_content") || path.StartsWithSegments("/Error");
+        path.StartsWithSegments("/_content") || path.StartsWithSegments("/Error") ||
+        path.StartsWithSegments("/sitemap.xml") || path.StartsWithSegments("/robots.txt");
 
     private string PickCulture(HttpRequest request)
     {

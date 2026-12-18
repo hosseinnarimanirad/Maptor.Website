@@ -43,9 +43,6 @@
   <data name="Home.InstallTitle" xml:space="preserve">
     <value>نصب</value>
   </data>
-  <data name="Home.InstallHint" xml:space="preserve">
-    <value>هستهٔ مکانی. سایر بسته‌ها با همان نام‌گذاری IRI.Maptor.* ارائه می‌شوند.</value>
-  </data>
   <data name="Home.TiersTitle" xml:space="preserve">
     <value>سه لایه</value>
   </data>
@@ -138,9 +135,6 @@
   </data>
   <data name="Home.VideoTitle" xml:space="preserve">
     <value>در عمل ببینید</value>
-  </data>
-  <data name="Home.VideoCta" xml:space="preserve">
-    <value>باز کردن این نمونه</value>
   </data>
   <data name="Gallery.Title" xml:space="preserve">
     <value>گالری را اجرا کنید</value>
@@ -303,5 +297,32 @@
   </data>
   <data name="Home.ClosingText" xml:space="preserve">
     <value>از NuGet نصب کنید، گالری را اجرا کنید یا کد را در گیت‌هاب بخوانید.</value>
+  </data>
+  <data name="Nav.Features" xml:space="preserve">
+    <value>قابلیت‌ها</value>
+  </data>
+  <data name="Features.Title" xml:space="preserve">
+    <value>قابلیت‌ها</value>
+  </data>
+  <data name="Features.Lead" xml:space="preserve">
+    <value>هر آنچه مپتور امروز انجام می‌دهد، گروه‌بندی‌شده. هر مورد صفحهٔ خودش را باز می‌کند، با کد و، اگر باشد، یک نمونه یا ویدیو.</value>
+  </data>
+  <data name="Features.Contents" xml:space="preserve">
+    <value>در این صفحه</value>
+  </data>
+  <data name="Home.FeaturesCta" xml:space="preserve">
+    <value>همهٔ قابلیت‌ها</value>
+  </data>
+  <data name="Packages.Package" xml:space="preserve">
+    <value>بسته</value>
+  </data>
+  <data name="DocsIndex.Title" xml:space="preserve">
+    <value>مستندات</value>
+  </data>
+  <data name="DocsIndex.Lead" xml:space="preserve">
+    <value>هر کتابخانهٔ مپتور صفحه‌ای دارد که از README آن ساخته شده است: کارش، روش نصب و کدی برای شروع.</value>
+  </data>
+  <data name="DocsIndex.TierPage" xml:space="preserve">
+    <value>نمای کلی لایه</value>
   </data>
 </root>

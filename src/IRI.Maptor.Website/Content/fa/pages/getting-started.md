@@ -60,7 +60,14 @@ presenter.SelectedMapProvider = TileMapProviderFactory.GoogleRoadMap;
 پس از آن، [گالری WPF](docs/samples/wpf.gallery) در هر صفحه یک قابلیت را اضافه می‌کند: راهنمای
 نقشه، پنجرهٔ رفتن به مختصات، شناسایی عوارض، ترسیم، نشانگرها، اندازه‌گیری و بومی‌سازی.
 
-## ۴. ساخت از روی کد منبع
+برای دیدن همهٔ صفحه‌ها بدون ساختن چیزی، [گالری را برای ویندوز دانلود کنید](https://github.com/hosseinnarimanirad/Maptor/releases/latest/download/MaptorGallery-win-x64.zip).
+
+## ۴. وب و موبایل
+
+همین کتابخانه‌های هسته در برنامه‌های وب و موبایل هم کار می‌کنند. مخزن یک مؤلفهٔ نقشهٔ Blazor و یک نقشهٔ ‎.NET MAUI‎
+هم دارد که فعلاً از روی کد منبع استفاده می‌شوند. [لایهٔ نمایش](docs/presentation) را ببینید.
+
+## ۵. ساخت از روی کد منبع
 
 ```bash
 git clone https://github.com/hosseinnarimanirad/Maptor.git

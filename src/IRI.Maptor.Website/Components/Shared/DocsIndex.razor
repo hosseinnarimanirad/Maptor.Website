@@ -1,0 +1,56 @@
+@* The landing page of /{culture}/docs: the three tiers with their packages, and where to start. *@
+<SeoHead Title="@T["DocsIndex.Title"]" Description="@T["DocsIndex.Lead"]" />
+
+<PageHead Title="@T["DocsIndex.Title"]" Lead="@T["DocsIndex.Lead"]">
+    <div class="actions">
+        <a class="btn btn--primary" href="/@Culture/getting-started">@T["Nav.GettingStarted"]</a>
+        <a class="btn" href="/@Culture/features">@T["Nav.Features"]</a>
+        <a class="btn" href="/@Culture/samples">@T["Nav.Samples"]</a>
+    </div>
+</PageHead>
+
+<div class="section"><div class="container">
+    @foreach (var (tier, key) in Tiers)
+    {
+        var index = Content.Find(tier);
+        var packages = Content.ByKind("package").Where(p => p.Tier == tier).OrderBy(p => p.Title, StringComparer.OrdinalIgnoreCase).ToList();
+        if (packages.Count == 0) { continue; }
+
+        <section class="fgroup" id="@tier">
+            <h2>
+                <span class="mono">IRI.Maptor.@(char.ToUpper(tier[0]) + tier[1..])</span>
+                <span class="fgroup__count">@CultureDigits.Format(packages.Count)</span>
+            </h2>
+            <p class="lead-sm">@T[key]&nbsp;
+                @if (index is not null) { <a href="/@Culture/docs/@index.Slug">@T["DocsIndex.TierPage"]</a> }
+            </p>
+            <div class="fgrid">
+                @foreach (var p in packages)
+                {
+                    <a class="fitem" href="/@Culture/docs/@p.Slug">
+                        <strong class="mono">@ShortName(p.Title)</strong>
+                        <span dir="auto">@FirstSentence(p.Summary)</span>
+                    </a>
+                }
+            </div>
+        </section>
+    }
+</div></div>
+
+@code {
+    [Parameter, EditorRequired] public string Culture { get; set; } = "en";
+
+    private static readonly (string Tier, string Key)[] Tiers =
+        [("core", "Home.Tier.Core"), ("infrastructure", "Home.Tier.Infrastructure"), ("presentation", "Home.Tier.Presentation")];
+
+    /// <summary>"IRI.Maptor.Core.Spatial" → "Core.Spatial": the prefix is the same for every package.</summary>
+    private static string ShortName(string title) =>
+        title.StartsWith("IRI.Maptor.", StringComparison.Ordinal) ? title["IRI.Maptor.".Length..] : title;
+
+    private static string? FirstSentence(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+        var end = text.IndexOf(". ", StringComparison.Ordinal);
+        return end < 0 ? text : text[..(end + 1)];
+    }
+}

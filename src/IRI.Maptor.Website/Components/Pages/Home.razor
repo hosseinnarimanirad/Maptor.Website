@@ -108,6 +108,7 @@
                 </a>
             }
         </div>
+        <p class="home-more"><a class="btn" href="/@Culture/features">@T["Home.FeaturesCta"]</a></p>
     </div>
 </section>
 
@@ -115,7 +116,7 @@
     <ul class="container proof__list">
         <li>@T["Home.Proof.License"]</li>
         <li>@T["Home.Proof.Core"]</li>
-        <li>@string.Format(T["Home.Proof.Libraries"], Content.ByKind("package").Count())</li>
+        <li>@string.Format(T["Home.Proof.Libraries"], CultureDigits.Format(Content.ByKind("package").Count()))</li>
         <li>@T["Home.Proof.Languages"]</li>
         <li>@T["Home.Proof.NoGdal"]</li>
     </ul>
@@ -148,7 +149,7 @@
                 <a class="card card--link" href="/@Culture/docs/@s.Slug">
                     <img class="card__img" src="/content/@s.Slug/screenshot.png" alt="" loading="lazy" />
                     <h3>@s.Title @if (Content.HasVideo(s)) { <span class="card__badge" title="@T["Samples.HasVideo"]">▶ @T["Samples.Video"]</span> }</h3>
-                    <p>@s.Summary</p>
+                    <p dir="auto">@s.Summary</p>
                 </a>
             }
         </div>

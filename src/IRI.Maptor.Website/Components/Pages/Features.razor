@@ -1,0 +1,62 @@
+@page "/{Culture}/features"
+@inject FeatureCatalog Catalog
+
+<CultureCookie />
+<SeoHead Title="@T["Features.Title"]" Description="@T["Features.Lead"]" />
+
+@{
+    // items whose page the ingest did not produce are left out rather than linked to a 404
+    var groups = Catalog.Groups(Culture)
+        .Select(g => (Group: g, Items: g.Items.Select(i => (Item: i, Doc: Content.Find(i.Slug))).Where(x => x.Doc is not null).ToList()))
+        .Where(g => g.Items.Count > 0)
+        .ToList();
+}
+
+<PageHead Eyebrow="@T["Home.Eyebrow"]" Title="@T["Features.Title"]" Lead="@T["Features.Lead"]" />
+
+<div class="container features-page">
+    <nav class="features-page__toc" aria-labelledby="features-toc">
+        <h2 id="features-toc">@T["Features.Contents"]</h2>
+        <ol>
+            @foreach (var (group, _) in groups)
+            {
+                <li><a href="#@group.Id">@group.Title</a></li>
+            }
+            <li><a href="#web-mobile">@T["Home.Platforms.Title"]</a></li>
+        </ol>
+    </nav>
+
+    <div class="features-page__body">
+        @foreach (var (group, items) in groups)
+        {
+            <section class="fgroup" id="@group.Id" aria-labelledby="@($"{group.Id}-title")">
+                <h2 id="@($"{group.Id}-title")">@group.Title <span class="fgroup__count">@CultureDigits.Format(items.Count)</span></h2>
+                @if (!string.IsNullOrEmpty(group.Lead)) { <p class="lead-sm">@group.Lead</p> }
+                <div class="fgrid">
+                    @foreach (var (item, doc) in items)
+                    {
+                        <a class="fitem" href="/@Culture/docs/@doc!.Slug">
+                            <strong>
+                                @item.Title
+                                @if (Content.HasVideo(doc)) { <span class="card__badge" title="@T["Samples.HasVideo"]">▶ @T["Samples.Video"]</span> }
+                            </strong>
+                            <span>@item.Text</span>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+
+        <section class="fgroup" id="web-mobile">
+            <aside class="band">
+                <strong>@T["Home.Platforms.Title"]</strong>
+                <span>@T["Home.Platforms.Text"]</span>
+                <a href="/@Culture/docs/presentation">@T["Home.Platforms.Link"]</a>
+            </aside>
+        </section>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Culture { get; set; } = "en";
+}

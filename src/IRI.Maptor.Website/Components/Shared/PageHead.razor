@@ -1,0 +1,16 @@
+@* The heading band of a content page: eyebrow, title, one-line lead, on the contour background. *@
+<section class="page-head">
+    <div class="container">
+        @if (!string.IsNullOrEmpty(Eyebrow)) { <p class="eyebrow">@Eyebrow</p> }
+        <h1 class="display">@Title</h1>
+        @if (!string.IsNullOrEmpty(Lead)) { <p class="lead">@Lead</p> }
+        @ChildContent
+    </div>
+</section>
+
+@code {
+    [Parameter] public string? Eyebrow { get; set; }
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Lead { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

@@ -43,9 +43,6 @@
   <data name="Home.InstallTitle" xml:space="preserve">
     <value>Install</value>
   </data>
-  <data name="Home.InstallHint" xml:space="preserve">
-    <value>Core spatial engine. Other packages follow the same IRI.Maptor.* naming.</value>
-  </data>
   <data name="Home.TiersTitle" xml:space="preserve">
     <value>Three tiers</value>
   </data>
@@ -138,9 +135,6 @@
   </data>
   <data name="Home.VideoTitle" xml:space="preserve">
     <value>See it in action</value>
-  </data>
-  <data name="Home.VideoCta" xml:space="preserve">
-    <value>Open this sample</value>
   </data>
   <data name="Gallery.Title" xml:space="preserve">
     <value>Run the gallery</value>
@@ -303,5 +297,32 @@
   </data>
   <data name="Home.ClosingText" xml:space="preserve">
     <value>Install from NuGet, run the gallery, or read the source on GitHub.</value>
+  </data>
+  <data name="Nav.Features" xml:space="preserve">
+    <value>Features</value>
+  </data>
+  <data name="Features.Title" xml:space="preserve">
+    <value>Features</value>
+  </data>
+  <data name="Features.Lead" xml:space="preserve">
+    <value>Everything Maptor can do today, in groups. Each item opens its page, with code and, where there is one, a sample or a video.</value>
+  </data>
+  <data name="Features.Contents" xml:space="preserve">
+    <value>On this page</value>
+  </data>
+  <data name="Home.FeaturesCta" xml:space="preserve">
+    <value>See all features</value>
+  </data>
+  <data name="Packages.Package" xml:space="preserve">
+    <value>Package</value>
+  </data>
+  <data name="DocsIndex.Title" xml:space="preserve">
+    <value>Documentation</value>
+  </data>
+  <data name="DocsIndex.Lead" xml:space="preserve">
+    <value>Every Maptor library has a page made from its README, with what it does, how to install it and code to start from.</value>
+  </data>
+  <data name="DocsIndex.TierPage" xml:space="preserve">
+    <value>Tier overview</value>
   </data>
 </root>
