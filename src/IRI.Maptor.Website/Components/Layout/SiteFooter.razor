@@ -1,15 +1,54 @@
 <footer class="site-footer">
-    <div class="container site-footer__inner">
-        <div>
-            <strong>Maptor</strong> — @T["Footer.Tagline"]
-            <div class="muted">@T["Footer.License"]</div>
+    <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+            <a class="brand" href="/@Culture/">
+                <img src="/img/maptor-mark.svg" alt="" width="24" height="24" />
+                <span class="brand__name">Maptor</span>
+            </a>
+            <p>@T["Footer.Tagline"]</p>
+            <p>@T["Footer.License"]</p>
         </div>
-        <div class="muted mono">
+
+        <nav aria-labelledby="footer-product">
+            <h2 id="footer-product">@T["Footer.Product"]</h2>
+            <ul>
+                <li><a href="/@Culture/samples">@T["Nav.Samples"]</a></li>
+                <li><a href="@SiteOptions.GalleryDownloadUrl" rel="noopener">@T["Footer.Gallery"]</a></li>
+                <li><a href="/@Culture/packages">@T["Nav.Packages"]</a></li>
+                <li><a href="@SiteOptions.NuGetSearchUrl" rel="noopener">NuGet</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-learn">
+            <h2 id="footer-learn">@T["Footer.Learn"]</h2>
+            <ul>
+                <li><a href="/@Culture/getting-started">@T["Nav.GettingStarted"]</a></li>
+                <li><a href="@SiteOptions.ReleasesUrl" rel="noopener">@T["Footer.Releases"]</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-community">
+            <h2 id="footer-community">@T["Footer.Community"]</h2>
+            <ul>
+                <li><a href="@SiteOptions.GitHubUrl" rel="noopener">GitHub</a></li>
+                <li><a href="@($"{SiteOptions.GitHubUrl}/issues")" rel="noopener">@T["Footer.Issues"]</a></li>
+                <li><a href="@($"{SiteOptions.GitHubUrl}/blob/master/CONTRIBUTING.md")" rel="noopener">@T["Footer.Contributing"]</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container site-footer__bottom">
+        <span class="mono">
             @string.Format(T["Footer.Version"], Version.Label)
             @if (!string.IsNullOrEmpty(Version.Commit))
             {
                 <text> · </text><a href="@($"{SiteOptions.GitHubUrl}/commit/{Version.Commit}")" rel="noopener">@Version.Commit[..Math.Min(7, Version.Commit.Length)]</a>
             }
-        </div>
+        </span>
+        <span>© Maptor contributors</span>
     </div>
 </footer>
+
+@code {
+    private string Culture => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}

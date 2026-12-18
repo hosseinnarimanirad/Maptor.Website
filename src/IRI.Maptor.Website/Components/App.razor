@@ -12,9 +12,14 @@
     <meta name="color-scheme" content="light" />
     <base href="/" />
     <link rel="icon" type="image/svg+xml" href="/img/maptor-mark.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/space-grotesk-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    @if (lang == "fa")
+    {
+        <link rel="preload" href="/fonts/vazirmatn-arabic-400.woff2" as="font" type="font/woff2" crossorigin />
+    }
+    <link rel="stylesheet" href="@Assets.Url("/css/fonts.css")" />
+    <link rel="stylesheet" href="@Assets.Url("/css/tokens.css")" />
     <link rel="stylesheet" href="@Assets.Url("/css/maptor.css")" />
     <HeadOutlet />
 </head>

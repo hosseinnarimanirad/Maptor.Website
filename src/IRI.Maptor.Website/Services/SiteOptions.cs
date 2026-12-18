@@ -18,6 +18,13 @@ public sealed class SiteOptions
     /// </summary>
     public string[] FeaturedSamples { get; set; } = [];
 
+    /// <summary>
+    /// The links of the header, in this order. Text is a key of Resources/Site.resx; Href is a path under the culture
+    /// ("samples") or an absolute address. Bound from configuration and empty here, for the same reason as
+    /// <see cref="Cultures"/>.
+    /// </summary>
+    public SiteNavLink[] Nav { get; set; } = [];
+
     public void Normalise()
     {
         Cultures = Cultures.Select(c => c.ToLowerInvariant()).Distinct().ToArray();

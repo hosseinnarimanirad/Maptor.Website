@@ -1,0 +1,44 @@
+/* Maptor website tokens.
+   Raw ramps: brand/design-system/maptor-design-system.html (v1.0). Semantic names follow step 1 of the brand v1.1
+   plan (brand/design-system/README.md), so this file can later be replaced by the brand's own tokens file.
+   Contrast fixes against the v1.1 review (WCAG AA, 4.5:1 for small text, 3:1 for input borders):
+   - small muted text uses ink-2 (5.3:1 on paper); ink-3 (3.0:1) is kept for large text and dark backgrounds only;
+   - ochre-700 (#865E19) replaces ochre-600 for ochre text;
+   - eyebrows use clay-600 (clay-500 is 4.2:1 on paper);
+   - border-input #9B9381 is 3:1 on white. */
+:root {
+  /* raw ramps */
+  --paper: #F4F1EA; --paper-2: #ECE6D9; --surface: #FFFFFF;
+  --ink: #211C13; --ink-2: #6B6350; --ink-3: #948A73;
+  --line: #DBD3C1; --line-2: #C9BFA8;
+  --moss-100: #E0EADD; --moss-200: #C6D8C3; --moss-500: #4E8159; --moss-600: #3C6A46; --moss-700: #2E5236;
+  --ochre-100: #F3E7C7; --ochre-200: #EAD7A8; --ochre-500: #C08A2D; --ochre-600: #A5741F; --ochre-700: #865E19;
+  --clay-100: #F0DACC; --clay-500: #B15B34; --clay-600: #8F4526;
+  --azure-100: #D3E4EC; --azure-500: #2F6E8C; --azure-600: #255C79;
+  --night: #1F1A12; --night-2: #2B251A;
+
+  /* semantic */
+  --bg: var(--paper); --bg-alt: var(--paper-2); --bg-raised: var(--surface); --bg-dark: var(--night);
+  --text: var(--ink); --text-muted: var(--ink-2); --text-subtle: var(--ink-2);
+  --text-on-dark: var(--paper); --text-muted-on-dark: #C9C0AC;
+  --link: var(--moss-600); --link-hover: var(--moss-700);
+  --accent: var(--moss-700); --accent-hover: var(--moss-600); --on-accent: var(--paper);
+  --kicker: var(--clay-600);
+  --border: var(--line); --border-strong: var(--line-2); --border-input: #9B9381;
+  --focus: var(--azure-500);
+
+  /* type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* spacing, radius, width */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 40px; --space-7: 64px;
+  --radius-sm: 4px; --radius: 8px; --radius-lg: 12px; --radius-full: 999px;
+  --max: 1160px;
+}
+
+html.lang-fa {
+  --font-display: 'Vazirmatn', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Vazirmatn', 'Space Grotesk', system-ui, sans-serif;
+}

@@ -155,7 +155,7 @@
     <value>منتشرشده تحت مجوز MIT.</value>
   </data>
   <data name="Footer.Tagline" xml:space="preserve">
-    <value>یک چارچوب مکانی متن‌باز.</value>
+    <value>جعبه‌ابزار کامل GIS برای ‎.NET — رایگان و متن‌باز.</value>
   </data>
   <data name="Samples.Video" xml:space="preserve">
     <value>ویدیو</value>
@@ -183,5 +183,29 @@
   </data>
   <data name="Gallery.Releases" xml:space="preserve">
     <value>یادداشت‌های انتشار و نسخه‌های دیگر</value>
+  </data>
+  <data name="Nav.Main" xml:space="preserve">
+    <value>اصلی</value>
+  </data>
+  <data name="Footer.Product" xml:space="preserve">
+    <value>محصول</value>
+  </data>
+  <data name="Footer.Learn" xml:space="preserve">
+    <value>یادگیری</value>
+  </data>
+  <data name="Footer.Community" xml:space="preserve">
+    <value>جامعه</value>
+  </data>
+  <data name="Footer.Gallery" xml:space="preserve">
+    <value>گالری برای ویندوز</value>
+  </data>
+  <data name="Footer.Releases" xml:space="preserve">
+    <value>یادداشت‌های انتشار</value>
+  </data>
+  <data name="Footer.Issues" xml:space="preserve">
+    <value>گزارش مشکل</value>
+  </data>
+  <data name="Footer.Contributing" xml:space="preserve">
+    <value>مشارکت</value>
   </data>
 </root>

@@ -155,7 +155,7 @@
     <value>Released under the MIT License.</value>
   </data>
   <data name="Footer.Tagline" xml:space="preserve">
-    <value>An open-source spatial framework.</value>
+    <value>A complete GIS toolkit for .NET — free and open source.</value>
   </data>
   <data name="Samples.Video" xml:space="preserve">
     <value>video</value>
@@ -183,5 +183,29 @@
   </data>
   <data name="Gallery.Releases" xml:space="preserve">
     <value>Release notes and other versions</value>
+  </data>
+  <data name="Nav.Main" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="Footer.Product" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="Footer.Learn" xml:space="preserve">
+    <value>Learn</value>
+  </data>
+  <data name="Footer.Community" xml:space="preserve">
+    <value>Community</value>
+  </data>
+  <data name="Footer.Gallery" xml:space="preserve">
+    <value>Gallery for Windows</value>
+  </data>
+  <data name="Footer.Releases" xml:space="preserve">
+    <value>Release notes</value>
+  </data>
+  <data name="Footer.Issues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="Footer.Contributing" xml:space="preserve">
+    <value>Contributing</value>
   </data>
 </root>
