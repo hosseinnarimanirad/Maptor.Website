@@ -100,6 +100,14 @@ public sealed class ContentService
 
     public IEnumerable<ContentIndexEntry> ByKind(string kind) => Index.Where(e => e.Kind == kind);
 
+    /// <summary>The index entry of a page, or null when the ingest did not produce it.</summary>
+    public ContentIndexEntry? Find(string slug) =>
+        Index.FirstOrDefault(e => e.Slug.Equals(slug.Trim('/'), StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>The site address of a page's screenshot.png, or null when it has none.</summary>
+    public string? ScreenshotOf(ContentIndexEntry entry) =>
+        HasScreenshot(entry) ? $"/content/{entry.Slug}/screenshot.png" : null;
+
     /// <summary>
     /// Whether the sample has a screenshot.png among the ingested assets. A sample whose README shows no
     /// screenshot has none, and its card is then drawn without a picture instead of with a broken one.

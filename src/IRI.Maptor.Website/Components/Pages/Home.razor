@@ -1,87 +1,147 @@
 @page "/{Culture}"
 
 <CultureCookie />
-<SeoHead Title="@T["Home.Eyebrow"]" Description="@T["Home.Lead"]" />
+<SeoHead Title="@T["Home.Title"]" Description="@T["Home.Lead"]" />
 
-<section class="hero">
-    <div class="container hero__inner">
-        <p class="eyebrow">@T["Home.Eyebrow"]</p>
-        <h1 class="display">@T["Home.Title"]</h1>
-        <p class="lead">@T["Home.Lead"]</p>
-        <div class="actions">
-            <a class="btn btn--primary" href="/@Culture/getting-started">@T["Home.CtaStart"]</a>
-            <a class="btn" href="@SiteOptions.GitHubUrl" rel="noopener">@T["Home.CtaGitHub"]</a>
+@{
+    var hero = Content.Find(SiteOptions.HeroSample);
+    var heroShot = hero is null ? null : Content.ScreenshotOf(hero);
+
+    var films = SiteOptions.HomeVideos
+        .Select(v => (Video: v, Entry: Content.Find(v.Slug)))
+        .Where(f => f.Entry is not null && Content.VideoOf(f.Entry) is not null)
+        .Select(f => (f.Video, Entry: f.Entry!, Src: Content.VideoOf(f.Entry!)!))
+        .ToList();
+}
+
+<section class="hero hero--home">
+    <div class="container hero__grid">
+        <div class="hero__text">
+            <p class="eyebrow">@T["Home.Eyebrow"]</p>
+            <h1 class="display">@T["Home.Title"]</h1>
+            <p class="lead">@T["Home.Lead"]</p>
+            <div class="actions">
+                <a class="btn btn--primary" href="/@Culture/getting-started">@T["Home.CtaStart"]</a>
+                <a class="btn btn--icon" href="@SiteOptions.GalleryDownloadUrl" rel="noopener">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 12.5V14h12v-1.5" /></svg>
+                    @T["Gallery.Download"]
+                </a>
+                <a class="btn btn--ghost" href="@SiteOptions.GitHubUrl" rel="noopener">@T["Home.CtaGitHub"]</a>
+            </div>
+            <div class="install" dir="ltr">
+                <span class="install__label">@T["Home.InstallTitle"]</span>
+                <code>dotnet add package IRI.Maptor.Core.Spatial</code>
+            </div>
         </div>
-        <div class="install" dir="ltr">
-            <span class="install__label">@T["Home.InstallTitle"]</span>
-            <code>dotnet add package IRI.Maptor.Core.Spatial</code>
-        </div>
-        <p class="muted small">@T["Home.InstallHint"]</p>
+        @if (heroShot is not null)
+        {
+            <figure class="window hero__shot">
+                <div class="window__bar" dir="ltr"><span></span><span></span><span></span><em>Maptor gallery — @hero!.Title</em></div>
+                <img src="@heroShot" alt="@hero!.Title" width="1280" height="800" />
+            </figure>
+        }
     </div>
 </section>
 
-@{
-    // the videos of the first two featured samples that have one, side by side
-    var films = Content.FeaturedSamples()
-        .Select(s => (Sample: s, Film: Content.VideoOf(s)))
-        .Where(f => f.Film is not null)
-        .Take(2)
-        .ToList();
-}
 @if (films.Count > 0)
 {
-    <section class="section section--alt">
+    var first = films[0];
+    <section class="section section--alt" id="videos">
         <div class="container">
-            <h2>@T["Home.VideoTitle"]</h2>
-            <div class="videos">
-                @foreach (var (sample, film) in films)
-                {
-                    <figure class="video video--home">
-                        <video controls preload="metadata" playsinline><source src="@(film)#t=3" type="video/@(film!.EndsWith(".webm") ? "webm" : "mp4")" /></video>
-                        <figcaption>
-                            <strong>@sample.Title</strong>
-                            <span dir="auto">@FirstSentence(sample.Summary)</span>
-                            <a href="/@Culture/docs/@sample.Slug">@T["Home.VideoCta"]</a>
-                        </figcaption>
-                    </figure>
-                }
+            <h2 class="section__title">@T["Home.VideoTitle"]</h2>
+            <p class="lead-sm">@T["Home.VideoLead"]</p>
+            <div class="player" data-player>
+                <figure class="player__main">
+                    <video controls preload="metadata" playsinline src="@(first.Src)#t=3"></video>
+                    <figcaption>
+                        <strong data-player-title>@T[$"Home.Video.{first.Video.Key}.Title"]</strong>
+                        <a data-player-link href="/@Culture/docs/@first.Entry.Slug">@T["Home.FeatureMore"]</a>
+                    </figcaption>
+                </figure>
+                <ol class="player__list">
+                    @for (var i = 0; i < films.Count; i++)
+                    {
+                        var f = films[i];
+                        <li>
+                            <a class="player__item" href="/@Culture/docs/@f.Entry.Slug" data-video="@f.Src" data-page="/@Culture/docs/@f.Entry.Slug"
+                               aria-current="@(i == 0 ? "true" : "false")">
+                                <span class="player__play" aria-hidden="true">▶</span>
+                                <span>
+                                    <strong>@T[$"Home.Video.{f.Video.Key}.Title"]</strong>
+                                    <span class="player__text">@T[$"Home.Video.{f.Video.Key}.Text"]</span>
+                                </span>
+                            </a>
+                        </li>
+                    }
+                </ol>
             </div>
-            <p class="actions">
-                <a class="btn btn--primary" href="@SiteOptions.GalleryDownloadUrl" rel="noopener">@T["Gallery.Download"]</a>
-            </p>
-            <p class="muted small">@T["Gallery.Notes"]</p>
         </div>
     </section>
 }
 
-<section class="section">
+<section class="section" id="features">
     <div class="container">
-        <h2>@T["Home.PillarsTitle"]</h2>
-        <div class="grid grid--4">
-            <article class="card"><h3>@T["Home.Pillar1.Title"]</h3><p>@T["Home.Pillar1.Text"]</p></article>
-            <article class="card"><h3>@T["Home.Pillar2.Title"]</h3><p>@T["Home.Pillar2.Text"]</p></article>
-            <article class="card"><h3>@T["Home.Pillar3.Title"]</h3><p>@T["Home.Pillar3.Text"]</p></article>
-            <article class="card"><h3>@T["Home.Pillar4.Title"]</h3><p>@T["Home.Pillar4.Text"]</p></article>
+        <h2 class="section__title">@T["Home.FeaturesTitle"]</h2>
+        <p class="lead-sm">@T["Home.FeaturesLead"]</p>
+        <div class="features">
+            @foreach (var feature in SiteOptions.HomeFeatures)
+            {
+                var doc = Content.Find(feature.Slug);
+                if (doc is null) continue;
+                var image = ImageOf(feature);
+                <a class="feature" href="/@Culture/docs/@doc.Slug">
+                    @if (image is not null)
+                    {
+                        <img class="feature__img" src="@image" alt="" loading="lazy" />
+                    }
+                    else
+                    {
+                        <span class="feature__emblem" dir="ltr">@feature.Emblem</span>
+                    }
+                    <span class="feature__body">
+                        <strong class="feature__title">
+                            @T[$"Home.Feature.{feature.Key}.Title"]
+                            @if (Content.HasVideo(doc)) { <span class="card__badge" title="@T["Samples.HasVideo"]">▶ @T["Samples.Video"]</span> }
+                        </strong>
+                        <span class="feature__text">@T[$"Home.Feature.{feature.Key}.Text"]</span>
+                    </span>
+                </a>
+            }
         </div>
     </div>
 </section>
 
-<section class="section section--alt">
-    <div class="container">
-        <h2>@T["Home.TiersTitle"]</h2>
-        <p class="lead-sm">@T["Home.TiersLead"]</p>
-        <div class="tiers">
-            <a class="tier tier--presentation" href="/@Culture/packages#presentation"><span class="tier__name mono">IRI.Maptor.Presentation</span><p>@T["Home.Tier.Presentation"]</p></a>
-            <a class="tier tier--infrastructure" href="/@Culture/packages#infrastructure"><span class="tier__name mono">IRI.Maptor.Infrastructure</span><p>@T["Home.Tier.Infrastructure"]</p></a>
-            <a class="tier tier--core" href="/@Culture/packages#core"><span class="tier__name mono">IRI.Maptor.Core</span><p>@T["Home.Tier.Core"]</p></a>
-        </div>
-    </div>
+<section class="proof" aria-label="@T["Home.ProofLabel"]">
+    <ul class="container proof__list">
+        <li>@T["Home.Proof.License"]</li>
+        <li>@T["Home.Proof.Core"]</li>
+        <li>@string.Format(T["Home.Proof.Libraries"], Content.ByKind("package").Count())</li>
+        <li>@T["Home.Proof.Languages"]</li>
+        <li>@T["Home.Proof.NoGdal"]</li>
+    </ul>
 </section>
 
 <section class="section">
+    <div class="container code-split">
+        <div>
+            <h2 class="section__title">@T["Home.CodeTitle"]</h2>
+            <p class="lead-sm">@T["Home.CodeLead"]</p>
+            <p><a class="btn" href="/@Culture/getting-started">@T["Home.CtaStart"]</a></p>
+            <aside class="band">
+                <strong>@T["Home.Platforms.Title"]</strong>
+                <span>@T["Home.Platforms.Text"]</span>
+                <a href="/@Culture/docs/presentation">@T["Home.Platforms.Link"]</a>
+            </aside>
+        </div>
+        <pre dir="ltr"><code>@CodeSample</code></pre>
+    </div>
+</section>
+
+<section class="section section--alt" id="gallery">
     <div class="container">
-        <h2>@T["Home.SamplesTitle"]</h2>
+        <h2 class="section__title">@T["Home.SamplesTitle"]</h2>
         <p class="lead-sm">@T["Home.SamplesLead"]</p>
+        <GalleryDownload />
         <div class="grid grid--3 grid--featured">
             @foreach (var s in Content.FeaturedSamples())
             {
@@ -96,16 +156,30 @@
     </div>
 </section>
 
+<section class="closing">
+    <div class="container">
+        <h2>@T["Home.ClosingTitle"]</h2>
+        <p>@T["Home.ClosingText"]</p>
+        <div class="actions actions--center">
+            <a class="btn btn--light" href="/@Culture/getting-started">@T["Home.CtaStart"]</a>
+            <a class="btn btn--outline-light" href="@SiteOptions.GalleryDownloadUrl" rel="noopener">@T["Gallery.Download"]</a>
+            <a class="btn btn--outline-light" href="@SiteOptions.GitHubUrl" rel="noopener">GitHub</a>
+        </div>
+    </div>
+</section>
+
+<script src="@Assets.Url("/js/home.js")" defer></script>
+
 @code {
     [Parameter] public string Culture { get; set; } = "en";
 
-    // the summary of a sample goes on to describe its page; under the video only what the feature does is wanted
-    private static string? FirstSentence(string? text)
+    /// <summary>A site path as it is, a page slug as that page's screenshot, nothing as null.</summary>
+    private string? ImageOf(HomeFeature feature)
     {
-        if (string.IsNullOrEmpty(text)) return text;
+        if (string.IsNullOrEmpty(feature.Image)) return null;
+        if (feature.Image.StartsWith('/')) return feature.Image;
 
-        var end = text.IndexOf(". ", StringComparison.Ordinal);
-
-        return end < 0 ? text : text[..(end + 1)];
+        var entry = Content.Find(feature.Image);
+        return entry is null ? null : Content.ScreenshotOf(entry);
     }
 }

@@ -26,13 +26,13 @@
     <value>رفتن به محتوا</value>
   </data>
   <data name="Home.Eyebrow" xml:space="preserve">
-    <value>چارچوب مکانی متن‌باز برای دات‌نت</value>
+    <value>کتابخانهٔ متن‌باز GIS برای ‎.NET · مجوز MIT</value>
   </data>
   <data name="Home.Title" xml:space="preserve">
-    <value>نقشه، هندسه و اندازه‌گیری زمین — در سی‌شارپ.</value>
+    <value>جعبه‌ابزار کامل GIS برای ‎.NET — رایگان و متن‌باز.</value>
   </data>
   <data name="Home.Lead" xml:space="preserve">
-    <value>مپتور مجموعه‌ای از کتابخانه‌های دات‌نت برای داده‌های مکانی است: مدل هندسی OGC همراه با الگوریتم‌های تحلیلی، خواندن و نوشتن قالب‌های رایج GIS، سیستم‌های مرجع مختصات، اتصال به پایگاه‌های داده، و یک کنترل نقشهٔ WPF با لایه‌ها، نمادگذاری و نقشه‌های پایهٔ کاشی‌ای.</value>
+    <value>مپتور کتابخانه‌ای رایگان و متن‌باز برای داده‌های مکانی در ‎.NET است: نقشهٔ تعاملی با ترسیم، ویرایش و چسبندگی (snapping)، بررسی توپولوژی، ویرایش چندکاربره با بازبینی، بیش از ۲۰ قالب GIS، SQL Server و PostGIS، و سیستم‌های مختصاتی که با PROJ سنجیده شده‌اند. برای دسکتاپ (WPF) ساخته شده و برنامه‌های وب (Blazor) و موبایل (MAUI) هم با آن ممکن است.</value>
   </data>
   <data name="Home.CtaStart" xml:space="preserve">
     <value>شروع کنید</value>
@@ -45,33 +45,6 @@
   </data>
   <data name="Home.InstallHint" xml:space="preserve">
     <value>هستهٔ مکانی. سایر بسته‌ها با همان نام‌گذاری IRI.Maptor.* ارائه می‌شوند.</value>
-  </data>
-  <data name="Home.PillarsTitle" xml:space="preserve">
-    <value>چه چیزی داخل آن است</value>
-  </data>
-  <data name="Home.Pillar1.Title" xml:space="preserve">
-    <value>هندسه و الگوریتم‌ها</value>
-  </data>
-  <data name="Home.Pillar1.Text" xml:space="preserve">
-    <value>هندسه‌های OGC، دلونی و ورونوی، پوستهٔ محدب، ساده‌سازی، شاخص‌های KdTree و RTree، الگوریتم‌های گراف، یادگیری ماشین مکانی.</value>
-  </data>
-  <data name="Home.Pillar2.Title" xml:space="preserve">
-    <value>ورودی و خروجی داده</value>
-  </data>
-  <data name="Home.Pillar2.Text" xml:space="preserve">
-    <value>Shapefile، GeoJSON، TopoJSON، KML، GPX، WKT/WKB، DXF، SVG، خروجی PDF، GeoParquet، PMTiles، MBTiles، GeoPackage و سرویس‌های OGC (WMS، WFS، GML، SLD).</value>
-  </data>
-  <data name="Home.Pillar3.Title" xml:space="preserve">
-    <value>پایگاه‌های داده</value>
-  </data>
-  <data name="Home.Pillar3.Text" xml:space="preserve">
-    <value>SQL Server Spatial، PostgreSQL/PostGIS، SQLite، ژئودیتابیس شخصی Esri، نگاشت مکانی EF Core.</value>
-  </data>
-  <data name="Home.Pillar4.Title" xml:space="preserve">
-    <value>کنترل نقشهٔ WPF</value>
-  </data>
-  <data name="Home.Pillar4.Text" xml:space="preserve">
-    <value>یک MapViewer تعاملی با لایه‌ها، نمادگذاری، نقشه‌های پایهٔ کاشی‌ای، نشانگرها، ابزارهای ترسیم و اندازه‌گیری، و سامانهٔ بومی‌سازی برای ۱۵ زبان با پشتیبانی راست‌به‌چپ.</value>
   </data>
   <data name="Home.TiersTitle" xml:space="preserve">
     <value>سه لایه</value>
@@ -173,7 +146,7 @@
     <value>گالری را اجرا کنید</value>
   </data>
   <data name="Gallery.Text" xml:space="preserve">
-    <value>همهٔ نمونه‌های WPF در یک برنامهٔ ویندوزی. فایل را از حالت فشرده خارج کنید و IRI.Maptor.Samples.Wpf.Gallery.exe را اجرا کنید؛ نیازی به نصب .NET نیست.</value>
+    <value>همهٔ نمونه‌های WPF در یک برنامهٔ ویندوزی. فایل را از حالت فشرده خارج کنید و IRI.Maptor.Samples.Wpf.Gallery.exe را اجرا کنید؛ نیازی به نصب ‎.NET نیست.</value>
   </data>
   <data name="Gallery.Notes" xml:space="preserve">
     <value>ویندوز ۱۰ یا ۱۱، ۶۴ بیتی، حدود ۸۵ مگابایت. برنامه امضای دیجیتال ندارد و ممکن است ویندوز پیش از اولین اجرا بپرسد: More info و سپس Run anyway را انتخاب کنید.</value>
@@ -207,5 +180,128 @@
   </data>
   <data name="Footer.Contributing" xml:space="preserve">
     <value>مشارکت</value>
+  </data>
+  <data name="Home.VideoLead" xml:space="preserve">
+    <value>ویدیوهای کوتاه از کنترل نقشهٔ واقعی، ضبط‌شده از گالری و نمونه‌ها.</value>
+  </data>
+  <data name="Home.Video.Snapping.Title" xml:space="preserve">
+    <value>ترسیم با چسبندگی</value>
+  </data>
+  <data name="Home.Video.Snapping.Text" xml:space="preserve">
+    <value>نقطه‌ای که نزدیک چیزی روی نقشه باشد روی آن می‌نشیند و نشانگری می‌گوید چه چیزی پیدا شده است.</value>
+  </data>
+  <data name="Home.Video.Topology.Title" xml:space="preserve">
+    <value>بررسی توپولوژی</value>
+  </data>
+  <data name="Home.Video.Topology.Text" xml:space="preserve">
+    <value>قاعده‌ها می‌گویند دادهٔ درست چه شکلی دارد؛ بررسی هر جایی را که داده قاعده‌ای را می‌شکند فهرست می‌کند و اصلاحی پیشنهاد می‌دهد.</value>
+  </data>
+  <data name="Home.Video.Versioning.Title" xml:space="preserve">
+    <value>ویرایش چندکاربره با بازبینی</value>
+  </data>
+  <data name="Home.Video.Versioning.Text" xml:space="preserve">
+    <value>دو ویرایشگر یک لوله را تغییر می‌دهند؛ بازبین یکی را برمی‌گزیند، تأییدکننده آن را ثبت می‌کند و تاریخچه همهٔ مراحل را نگه می‌دارد.</value>
+  </data>
+  <data name="Home.FeaturesTitle" xml:space="preserve">
+    <value>با آن چه می‌توان ساخت</value>
+  </data>
+  <data name="Home.FeaturesLead" xml:space="preserve">
+    <value>بخش‌های مهم، هر کدام با صفحه، نمونه یا ویدیوی خودش.</value>
+  </data>
+  <data name="Home.FeatureMore" xml:space="preserve">
+    <value>باز کردن صفحه</value>
+  </data>
+  <data name="Home.Feature.Editing.Title" xml:space="preserve">
+    <value>ترسیم و ویرایش</value>
+  </data>
+  <data name="Home.Feature.Editing.Text" xml:space="preserve">
+    <value>ترسیم، جابه‌جایی، شکستن، کوتاه و بلند کردن عارضه‌ها، با چسبندگی، خطوط راهنما و ورود طول و زاویه.</value>
+  </data>
+  <data name="Home.Feature.Topology.Title" xml:space="preserve">
+    <value>بررسی توپولوژی</value>
+  </data>
+  <data name="Home.Feature.Topology.Text" xml:space="preserve">
+    <value>بررسی بر پایهٔ قاعده: نقطه روی خط، رسیدن سر خط‌ها به هم، تکراری‌ها، هم‌پوشانی‌ها و شکاف‌های باریک، با پیشنهاد اصلاح.</value>
+  </data>
+  <data name="Home.Feature.Versioning.Title" xml:space="preserve">
+    <value>ویرایش چندکاربره</value>
+  </data>
+  <data name="Home.Feature.Versioning.Text" xml:space="preserve">
+    <value>نسخه‌بندی در سطح عارضه: ویرایشگر پیشنهاد می‌دهد، بازبین انتخاب می‌کند، تأییدکننده ثبت می‌کند و همهٔ تصمیم‌ها می‌ماند.</value>
+  </data>
+  <data name="Home.Feature.Formats.Title" xml:space="preserve">
+    <value>بیش از ۲۰ قالب</value>
+  </data>
+  <data name="Home.Feature.Formats.Text" xml:space="preserve">
+    <value>Shapefile، GeoPackage، File Geodatabase، DWG و DXF، GeoJSON، GeoParquet، PMTiles، KML و قالب‌های دیگر، بدون GDAL.</value>
+  </data>
+  <data name="Home.Feature.Databases.Title" xml:space="preserve">
+    <value>پایگاه‌های داده</value>
+  </data>
+  <data name="Home.Feature.Databases.Text" xml:space="preserve">
+    <value>SQL Server، PostgreSQL/PostGIS و SQLite، و نگاشت مکانی EF Core بدون NetTopologySuite.</value>
+  </data>
+  <data name="Home.Feature.Projections.Title" xml:space="preserve">
+    <value>سیستم‌های مختصات</value>
+  </data>
+  <data name="Home.Feature.Projections.Text" xml:space="preserve">
+    <value>دیتوم‌ها، UTM، لامبرت، آلبرس، استریوگرافیک و تصویرهای دیگر؛ هر تصویر تا حد میلی‌متر با PROJ سنجیده شده است.</value>
+  </data>
+  <data name="Home.Feature.Symbology.Title" xml:space="preserve">
+    <value>نمادگذاری و برچسب</value>
+  </data>
+  <data name="Home.Feature.Symbology.Text" xml:space="preserve">
+    <value>سبک‌دهی لایه‌ها با SLD، بر پایهٔ دسته یا مقدار، و برچسب‌گذاری نقطه، خط و چندضلعی.</value>
+  </data>
+  <data name="Home.Feature.Sky.Title" xml:space="preserve">
+    <value>خورشید و ماهواره‌ها</value>
+  </data>
+  <data name="Home.Feature.Sky.Text" xml:space="preserve">
+    <value>روز و شب روی نقشه، طلوع و غروب، موقعیت ماهواره‌ها، رد زمینی و گذرها از داده‌های TLE.</value>
+  </data>
+  <data name="Home.Feature.Pdf.Title" xml:space="preserve">
+    <value>خروجی PDF از نقشه</value>
+  </data>
+  <data name="Home.Feature.Pdf.Text" xml:space="preserve">
+    <value>نقشهٔ چاپی با مقیاس‌خطی، شبکهٔ مختصات، راهنما و لوگو، مستقیم به PDF.</value>
+  </data>
+  <data name="Home.ProofLabel" xml:space="preserve">
+    <value>در یک نگاه</value>
+  </data>
+  <data name="Home.Proof.License" xml:space="preserve">
+    <value>مجوز MIT</value>
+  </data>
+  <data name="Home.Proof.Core" xml:space="preserve">
+    <value>هستهٔ ‎.NET Standard 2.1</value>
+  </data>
+  <data name="Home.Proof.Libraries" xml:space="preserve">
+    <value>{0} کتابخانه</value>
+  </data>
+  <data name="Home.Proof.Languages" xml:space="preserve">
+    <value>۱۵ زبان رابط، با راست‌به‌چپ</value>
+  </data>
+  <data name="Home.Proof.NoGdal" xml:space="preserve">
+    <value>بی‌نیاز از GDAL</value>
+  </data>
+  <data name="Home.CodeTitle" xml:space="preserve">
+    <value>چند خط سی‌شارپ</value>
+  </data>
+  <data name="Home.CodeLead" xml:space="preserve">
+    <value>یک بسته نصب کنید و با سی‌شارپ ساده شروع کنید: یک shapefile بخوانید و طول هر عارضه را اندازه بگیرید.</value>
+  </data>
+  <data name="Home.Platforms.Title" xml:space="preserve">
+    <value>برای وب و موبایل هم</value>
+  </data>
+  <data name="Home.Platforms.Text" xml:space="preserve">
+    <value>همین هسته در برنامه‌های وب Blazor و برنامه‌های موبایل ‎.NET MAUI هم کار می‌کند؛ مؤلفه‌های نقشهٔ هر دو در مخزن هستند.</value>
+  </data>
+  <data name="Home.Platforms.Link" xml:space="preserve">
+    <value>لایهٔ نمایش را ببینید</value>
+  </data>
+  <data name="Home.ClosingTitle" xml:space="preserve">
+    <value>ساختن را شروع کنید</value>
+  </data>
+  <data name="Home.ClosingText" xml:space="preserve">
+    <value>از NuGet نصب کنید، گالری را اجرا کنید یا کد را در گیت‌هاب بخوانید.</value>
   </data>
 </root>

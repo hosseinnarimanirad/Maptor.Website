@@ -25,6 +25,15 @@ public sealed class SiteOptions
     /// </summary>
     public SiteNavLink[] Nav { get; set; } = [];
 
+    /// <summary>Slug of the gallery sample whose screenshot stands beside the home page's headline.</summary>
+    public string HeroSample { get; set; } = "samples/wpf.gallery/samples/satelliteposition";
+
+    /// <summary>The videos of the home page's player, in this order. Bound from configuration, empty here.</summary>
+    public HomeVideo[] HomeVideos { get; set; } = [];
+
+    /// <summary>The feature tiles of the home page, in this order. Bound from configuration, empty here.</summary>
+    public HomeFeature[] HomeFeatures { get; set; } = [];
+
     public void Normalise()
     {
         Cultures = Cultures.Select(c => c.ToLowerInvariant()).Distinct().ToArray();

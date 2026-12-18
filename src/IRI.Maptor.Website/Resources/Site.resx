@@ -26,13 +26,13 @@
     <value>Skip to content</value>
   </data>
   <data name="Home.Eyebrow" xml:space="preserve">
-    <value>Open-source spatial framework for .NET</value>
+    <value>Open-source GIS library for .NET · MIT</value>
   </data>
   <data name="Home.Title" xml:space="preserve">
-    <value>Maps, geometry and earth measurement — in C#.</value>
+    <value>A complete GIS toolkit for .NET — free and open source.</value>
   </data>
   <data name="Home.Lead" xml:space="preserve">
-    <value>Maptor is a set of .NET libraries for spatial data: an OGC geometry model with analysis algorithms, readers and writers for the common GIS formats, coordinate reference systems, database adapters, and a WPF map control with layers, symbology and tile basemaps.</value>
+    <value>Maptor is a free, open-source .NET library for spatial data: an interactive map with drawing, editing and snapping, topology checks, multi-user editing with review, more than 20 GIS formats, SQL Server and PostGIS, and coordinate systems checked against PROJ. Built for desktop (WPF); web (Blazor) and mobile (MAUI) apps are possible too.</value>
   </data>
   <data name="Home.CtaStart" xml:space="preserve">
     <value>Get started</value>
@@ -45,33 +45,6 @@
   </data>
   <data name="Home.InstallHint" xml:space="preserve">
     <value>Core spatial engine. Other packages follow the same IRI.Maptor.* naming.</value>
-  </data>
-  <data name="Home.PillarsTitle" xml:space="preserve">
-    <value>What is inside</value>
-  </data>
-  <data name="Home.Pillar1.Title" xml:space="preserve">
-    <value>Geometry and algorithms</value>
-  </data>
-  <data name="Home.Pillar1.Text" xml:space="preserve">
-    <value>OGC geometries, Delaunay and Voronoi, convex hull, simplification, KdTree and RTree indexes, graph algorithms, spatial machine learning.</value>
-  </data>
-  <data name="Home.Pillar2.Title" xml:space="preserve">
-    <value>Data I/O</value>
-  </data>
-  <data name="Home.Pillar2.Text" xml:space="preserve">
-    <value>Shapefile, GeoJSON, TopoJSON, KML, GPX, WKT/WKB, DXF, SVG, PDF export, GeoParquet, PMTiles, MBTiles, GeoPackage, and OGC services (WMS, WFS, GML, SLD).</value>
-  </data>
-  <data name="Home.Pillar3.Title" xml:space="preserve">
-    <value>Databases</value>
-  </data>
-  <data name="Home.Pillar3.Text" xml:space="preserve">
-    <value>SQL Server Spatial, PostgreSQL/PostGIS, SQLite, Esri Personal Geodatabase, EF Core spatial mapping.</value>
-  </data>
-  <data name="Home.Pillar4.Title" xml:space="preserve">
-    <value>WPF map control</value>
-  </data>
-  <data name="Home.Pillar4.Text" xml:space="preserve">
-    <value>An interactive MapViewer with layers, symbology, tile basemaps, markers, drawing and measuring tools, and a localization system covering 15 cultures with right-to-left support.</value>
   </data>
   <data name="Home.TiersTitle" xml:space="preserve">
     <value>Three tiers</value>
@@ -207,5 +180,128 @@
   </data>
   <data name="Footer.Contributing" xml:space="preserve">
     <value>Contributing</value>
+  </data>
+  <data name="Home.VideoLead" xml:space="preserve">
+    <value>Short videos of the real map control, recorded from the gallery and the samples.</value>
+  </data>
+  <data name="Home.Video.Snapping.Title" xml:space="preserve">
+    <value>Drawing with snapping</value>
+  </data>
+  <data name="Home.Video.Snapping.Text" xml:space="preserve">
+    <value>A point near something on the map jumps onto it, and a marker says what it found.</value>
+  </data>
+  <data name="Home.Video.Topology.Title" xml:space="preserve">
+    <value>Topology checks</value>
+  </data>
+  <data name="Home.Video.Topology.Text" xml:space="preserve">
+    <value>Rules say what right data looks like; a check lists every place the data breaks one and proposes a fix.</value>
+  </data>
+  <data name="Home.Video.Versioning.Title" xml:space="preserve">
+    <value>Multi-user editing with review</value>
+  </data>
+  <data name="Home.Video.Versioning.Text" xml:space="preserve">
+    <value>Two editors change the same pipe; a reviewer picks one, an approver commits it, and the history keeps every step.</value>
+  </data>
+  <data name="Home.FeaturesTitle" xml:space="preserve">
+    <value>What you can build with it</value>
+  </data>
+  <data name="Home.FeaturesLead" xml:space="preserve">
+    <value>The important parts, each with its page, a sample or a video.</value>
+  </data>
+  <data name="Home.FeatureMore" xml:space="preserve">
+    <value>Open the page</value>
+  </data>
+  <data name="Home.Feature.Editing.Title" xml:space="preserve">
+    <value>Drawing and editing</value>
+  </data>
+  <data name="Home.Feature.Editing.Text" xml:space="preserve">
+    <value>Draw, move, split, trim and extend features, with snapping, guide lines and typed lengths and angles.</value>
+  </data>
+  <data name="Home.Feature.Topology.Title" xml:space="preserve">
+    <value>Topology checks</value>
+  </data>
+  <data name="Home.Feature.Topology.Text" xml:space="preserve">
+    <value>Rule-based checks: points on lines, line ends that meet, duplicates, overlaps and slivers, with proposed fixes.</value>
+  </data>
+  <data name="Home.Feature.Versioning.Title" xml:space="preserve">
+    <value>Multi-user editing</value>
+  </data>
+  <data name="Home.Feature.Versioning.Text" xml:space="preserve">
+    <value>Feature-level versioning: editors propose, reviewers choose, approvers commit, and every decision is kept.</value>
+  </data>
+  <data name="Home.Feature.Formats.Title" xml:space="preserve">
+    <value>More than 20 formats</value>
+  </data>
+  <data name="Home.Feature.Formats.Text" xml:space="preserve">
+    <value>Shapefile, GeoPackage, File Geodatabase, DWG and DXF, GeoJSON, GeoParquet, PMTiles, KML and more, without GDAL.</value>
+  </data>
+  <data name="Home.Feature.Databases.Title" xml:space="preserve">
+    <value>Databases</value>
+  </data>
+  <data name="Home.Feature.Databases.Text" xml:space="preserve">
+    <value>SQL Server, PostgreSQL/PostGIS and SQLite, and EF Core spatial mapping without NetTopologySuite.</value>
+  </data>
+  <data name="Home.Feature.Projections.Title" xml:space="preserve">
+    <value>Coordinate systems</value>
+  </data>
+  <data name="Home.Feature.Projections.Text" xml:space="preserve">
+    <value>Datums, UTM, Lambert, Albers, stereographic and more, each projection checked against PROJ to the millimetre.</value>
+  </data>
+  <data name="Home.Feature.Symbology.Title" xml:space="preserve">
+    <value>Symbology and labels</value>
+  </data>
+  <data name="Home.Feature.Symbology.Text" xml:space="preserve">
+    <value>Style layers with SLD, by category or by value, and place labels on points, lines and polygons.</value>
+  </data>
+  <data name="Home.Feature.Sky.Title" xml:space="preserve">
+    <value>Sun and satellites</value>
+  </data>
+  <data name="Home.Feature.Sky.Text" xml:space="preserve">
+    <value>Day and night on the map, sunrise and sunset, satellite positions, ground tracks and passes from TLE data.</value>
+  </data>
+  <data name="Home.Feature.Pdf.Title" xml:space="preserve">
+    <value>PDF map export</value>
+  </data>
+  <data name="Home.Feature.Pdf.Text" xml:space="preserve">
+    <value>Compose a printable map with scale bar, graticule, legend and logo, straight to PDF.</value>
+  </data>
+  <data name="Home.ProofLabel" xml:space="preserve">
+    <value>At a glance</value>
+  </data>
+  <data name="Home.Proof.License" xml:space="preserve">
+    <value>MIT licence</value>
+  </data>
+  <data name="Home.Proof.Core" xml:space="preserve">
+    <value>.NET Standard 2.1 core</value>
+  </data>
+  <data name="Home.Proof.Libraries" xml:space="preserve">
+    <value>{0} libraries</value>
+  </data>
+  <data name="Home.Proof.Languages" xml:space="preserve">
+    <value>15 UI languages, right-to-left included</value>
+  </data>
+  <data name="Home.Proof.NoGdal" xml:space="preserve">
+    <value>No GDAL needed</value>
+  </data>
+  <data name="Home.CodeTitle" xml:space="preserve">
+    <value>A few lines of C#</value>
+  </data>
+  <data name="Home.CodeLead" xml:space="preserve">
+    <value>Install a package and start with plain C#: read a shapefile and measure each feature.</value>
+  </data>
+  <data name="Home.Platforms.Title" xml:space="preserve">
+    <value>Also for web and mobile</value>
+  </data>
+  <data name="Home.Platforms.Text" xml:space="preserve">
+    <value>The same core runs in Blazor web apps and .NET MAUI mobile apps; both map components are in the repository.</value>
+  </data>
+  <data name="Home.Platforms.Link" xml:space="preserve">
+    <value>See the presentation tier</value>
+  </data>
+  <data name="Home.ClosingTitle" xml:space="preserve">
+    <value>Start building</value>
+  </data>
+  <data name="Home.ClosingText" xml:space="preserve">
+    <value>Install from NuGet, run the gallery, or read the source on GitHub.</value>
   </data>
 </root>
